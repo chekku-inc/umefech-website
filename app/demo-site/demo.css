@@ -184,3 +184,30 @@
 [data-stage="1"] .story-silhouette path{animation:clinic-trace 1s .22s cubic-bezier(.22,1,.36,1) both}
 @keyframes clinic-trace{to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){[data-stage="1"] .story-silhouette path{animation:none;stroke-dashoffset:0}}
+
+.clinic-hero-doctor{display:block;width:fit-content;border-left:2px solid currentColor;padding:.08rem 0 .08rem .68rem;margin:0 0 1.15rem;text-decoration:none}
+.clinic-hero-doctor:hover strong{text-decoration:underline;text-underline-offset:.21em}
+.clinic-hero-doctor strong,.clinic-hero-doctor span{display:block}
+.clinic-hero-doctor span{font-size:.92rem;opacity:.91}
+.clinic-statement{background:#e9f0ee;color:#12304e;padding-block:clamp(63px,11vw,165px)}
+.clinic-statement p{max-width:20ch;color:inherit;font:450 clamp(2.9rem,7.4vw,7.5rem)/1.03 var(--font-heading);letter-spacing:-.042em;text-wrap:pretty}
+.clinic-statement-by{display:inline-block;margin-top:1.25rem;font-weight:650;font-size:.95rem}
+.clinic-inmersivo .clinic-statement{background:#0e2840;color:#fffefa}
+.clinic-fill-word{display:inline-block}
+.clinic-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@supports(background-clip:text){
+  .clinic-statement[data-fill-active] .clinic-fill-word{color:transparent;background:linear-gradient(to right,#12304e var(--fill,0%),#526778 var(--fill,0%));background-clip:text}
+  .clinic-inmersivo .clinic-statement[data-fill-active] .clinic-fill-word{background-image:linear-gradient(to right,#fffefa var(--fill,0%),#8daec4 var(--fill,0%))}
+}
+.clinic-doctor{background:#f6f3ed}
+.clinic-doctor-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(20px,7vw,95px);align-items:center}
+.clinic-doctor-graphic{position:relative;display:grid;place-items:center;min-height:clamp(200px,28vw,380px);color:#e9f1ef;background:#12304e;isolation:isolate}
+.clinic-doctor-graphic:before{content:"";position:absolute;inset:12% 12%;border:1px solid #96bdc756;z-index:-1}
+.clinic-doctor-graphic>span{font:450 clamp(5.8rem,13vw,13rem)/.8 var(--font-heading);letter-spacing:-.16em;margin-right:.13em}
+.clinic-doctor-graphic>span>span{font-style:italic;color:#a5ded5}
+.clinic-doctor-grid .clinic-doctor-role{color:var(--night);font-weight:700;font-size:1.02rem;margin-top:.8rem}
+@media(max-width:770px){
+  .clinic-doctor-grid{grid-template-columns:minmax(0,1fr)}.clinic-doctor-graphic{order:2;min-height:190px}
+  .clinic-statement p{font-size:clamp(2.7rem,11.3vw,4.2rem)}
+  .clinic-hero-doctor{margin-bottom:.85rem}
+}

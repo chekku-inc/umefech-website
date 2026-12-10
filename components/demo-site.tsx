@@ -4,6 +4,7 @@ import { DemoPhoto } from './demo-photo';
 import { DemoBooking, DemoGallery, DemoServices, DemoWhatsApp } from './demo-interactions';
 import { FetalStory } from './fetal-story';
 import { ArticleGrid } from './demo-blog';
+import { ClinicScroll } from './clinic-scroll';
 import { mapEmbed, mapLink, photos, questions } from '@/lib/demo-clinic';
 
 const visit = [
@@ -32,6 +33,7 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
           <div className="clinic-hero-copy">
             {editorial ? <h1>Cada embarazo,<br/><em>una historia<br/> que cuidar.</em></h1> : <h1>Medicina<br/> materno fetal</h1>}
             <p>{editorial ? 'Medicina materno fetal en Choluteca. Un espacio para conversar sobre tu embarazo, revisar tus estudios y entender los siguientes pasos.' : 'UMEFCH · Unidad de Medicina Materno Fetal de Choluteca.'}</p>
+            <a className="clinic-hero-doctor" href="#equipo"><strong>Dr. Pablo Martínez</strong><span>Especialista en medicina fetal</span></a>
             <a className="button" href="#citas">Agendar en línea <span aria-hidden="true">↗</span></a>
           </div>
           <DemoPhoto name={editorial ? 'consult' : 'talk'} className="clinic-hero-photo clinic-parallax" priority
@@ -40,7 +42,9 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
       </section>
       <div className="clinic-notice"><div className="wrap"><strong>Demostración:</strong> las fotos, los servicios y la ubicación son de referencia. No se ofrecen citas desde este sitio.</div></div>
 
-      <section className="wrap clinic-section clinic-intro" id="unidad">
+      <ClinicScroll />
+
+      <section className="wrap clinic-section clinic-intro" id="unidad" data-scroll-reveal>
         <div><h2>Consulta y seguimiento en Choluteca</h2></div>
         <div><p>La Unidad de Medicina Materno Fetal de Choluteca (UMEFCH) reúne en este sitio la información que una paciente necesita antes de visitar la unidad: qué tipos de evaluación puede consultar, qué preparar y cómo dar seguimiento a sus resultados.</p>
         <a href="#visita" className="clinic-link">Qué llevar a tu visita <span aria-hidden="true">↘</span></a></div>
@@ -48,7 +52,7 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
 
       <section className="clinic-services" id="servicios">
         <div className="wrap clinic-section">
-          <header className="clinic-section-head"><h2>Servicios</h2><p>Ejemplos de cómo se presentarán las consultas y los estudios. El catálogo definitivo lo confirmará la unidad.</p></header>
+          <header className="clinic-section-head" data-scroll-reveal><h2>Servicios</h2><p>Ejemplos de cómo se presentarán las consultas y los estudios. El catálogo definitivo lo confirmará la unidad.</p></header>
           <DemoServices />
         </div>
       </section>
@@ -65,19 +69,22 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
 
       <section id="instalaciones" className="clinic-facilities">
         <div className="wrap clinic-section clinic-facilities-grid">
-          <div><h2>Conoce el consultorio</h2><p>Una vista del recorrido que podrá hacer la paciente antes de llegar. Estas fotos no pertenecen a UMEFCH y se reemplazarán por las de la unidad.</p></div>
+          <div data-scroll-reveal><h2>Conoce el consultorio</h2><p>Una vista del recorrido que podrá hacer la paciente antes de llegar. Estas fotos no pertenecen a UMEFCH y se reemplazarán por las de la unidad.</p></div>
           <DemoGallery />
         </div>
       </section>
 
-      <section className="wrap clinic-section clinic-team" id="equipo">
-        <div><h2>Equipo médico</h2><p>Este espacio mostrará quién realiza las evaluaciones y cómo se coordina el seguimiento con el profesional que lleva tu embarazo.</p></div>
-        <div className="clinic-team-info"><h3>Medicina materno fetal</h3><p>Perfil de la persona especialista, con formación y fotografía por confirmar.</p><h3>Atención a pacientes</h3><p>Orientación para organizar la visita, preparar los documentos y consultar cómo se entregará el informe.</p></div>
+      <section className="clinic-doctor" id="equipo">
+        <div className="wrap clinic-section clinic-doctor-grid">
+          <div className="clinic-doctor-graphic" aria-hidden="true"><span>P<span>M</span></span></div>
+          <div data-scroll-reveal><h2>Dr. Pablo Martínez</h2><p className="clinic-doctor-role">Especialista en medicina fetal</p><p>El perfil del Dr. Pablo Martínez encabeza la propuesta de UMEFCH. El sitio presenta la evaluación materno-fetal y prepara a la paciente para conversar sobre el estudio y su informe.</p>
+          <a className="clinic-link" href="#recorrido">Ver el recorrido de una consulta <span aria-hidden="true">↘</span></a></div>
+        </div>
       </section>
 
       <section className="clinic-testimonials" id="testimonios">
         <div className="wrap clinic-section clinic-testimonial-grid">
-          <div><h2>Experiencias de pacientes</h2><p>Testimonios ficticios para mostrar el diseño. No corresponden a pacientes ni describen resultados de UMEFCH.</p></div>
+          <div data-scroll-reveal><h2>Experiencias de pacientes</h2><p>Testimonios ficticios para mostrar el diseño. No corresponden a pacientes ni describen resultados de UMEFCH.</p></div>
           <div>
             <figure><blockquote>«Me sirvió llegar con mis estudios anteriores y una lista corta de preguntas.»</blockquote><figcaption>Primera visita · ejemplo ficticio</figcaption></figure>
             <figure><blockquote>«Al salir sabía qué informe llevar a mi siguiente consulta.»</blockquote><figcaption>Después de la evaluación · ejemplo ficticio</figcaption></figure>
@@ -86,7 +93,7 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
       </section>
 
       <section className="wrap clinic-section clinic-home-blog" id="articulos">
-        <header className="clinic-section-head"><h2>Artículos</h2><Link href="/demo-site/blog/" className="clinic-link">Ver todos ↗</Link></header>
+        <header className="clinic-section-head" data-scroll-reveal><h2>Artículos</h2><Link href="/demo-site/blog/" className="clinic-link">Ver todos ↗</Link></header>
         <ArticleGrid />
       </section>
 

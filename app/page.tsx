@@ -45,10 +45,11 @@ export default function Proposal() {
             <tr><th scope="row">Suscripción a Sidedoktor</th><td>{money(p.subscription)} / mes</td></tr>
           </tbody>
         </table>
+        <p><strong>Impuestos y facturación.</strong> Los montos no incluyen ISV. Se añadirá el 15 % de ISV a los conceptos gravados, cuando corresponda. Para emitir la factura a nombre de la clínica, proporciona su razón social y RTN.</p>
         <p>Dominio propuesto: <strong>{p.domain}</strong>, sujeto a disponibilidad.</p>
       </section>
       <section className="paper-section paper-start">
-        <div><h2>Para empezar: {money(initialPayment)}</h2><p>{money(deposit)} de anticipo del sitio (50 %) y {money(p.onboarding)} de implementación de Sidedoktor. El saldo del sitio es de {money(p.website - deposit)} y la mensualidad se paga por separado.</p><p>Una vez aprobado el alcance, coordinamos el material del sitio y un canal seguro para recibir los expedientes de Word.</p></div>
+        <div><h2>Para empezar: {money(initialPayment)}</h2><p>Importe antes de impuestos. {money(deposit)} de anticipo del sitio (50 %) y {money(p.onboarding)} de implementación de Sidedoktor. El saldo del sitio es de {money(p.website - deposit)} y la mensualidad se paga por separado.</p><p>Una vez aprobado el alcance, coordinamos el material del sitio y un canal seguro para recibir los expedientes de Word.</p></div>
         <Brand />
       </section>
       <BrandSheet />

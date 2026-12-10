@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 
-export const siteOrigin = new URL('https://f1lander.github.io');
-const publishedPath = '/umef-choluteca';
+const siteUrl = new URL(process.env.UMEFCH_SITE_URL || 'https://f1lander.github.io/umef-choluteca/');
+export const siteOrigin = new URL(siteUrl.origin);
+const publishedPath = siteUrl.pathname.replace(/\/+$/,'');
 
 export function pageSharing(title: string, description: string, route: string, type: 'website' | 'article' = 'website'): Metadata {
   const url = new URL(`${publishedPath}${route}`, siteOrigin).href;

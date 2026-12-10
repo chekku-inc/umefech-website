@@ -16,3 +16,5 @@ Los artículos son material de demostración, con fuentes y revisión clínica p
 
 ## Activos de marca
 La propuesta incluye un brand sheet en `/#marca`. Los vectores con tipografía convertida a curvas se guardan en `public/brand`. Se regeneran con `python3 scripts/generate-lockups.py` (fontTools). `npm run generate:brand` renderiza los PNG de 1200 × 630 con `ImageResponse` de Next.js. Los PNG, sus textos alternativos y los iconos se incluyen como archivos de metadatos del App Router para servirlos sin runtime en GitHub Pages. Las tipografías estáticas de generación se derivan de las fuentes abiertas del sitio; sus licencias OFL están en `scripts/brand-fonts`.
+
+Cuando se habilite un dominio personalizado, el workflow usa la URL y el prefijo reportados por `actions/configure-pages`, para que los enlaces, el favicon y Open Graph salgan en el host correcto. Para pruebas locales se pueden fijar `UMEFCH_SITE_URL`, `PAGES_BASE_PATH` y `NEXT_PUBLIC_PAGES_BASE_PATH`.
