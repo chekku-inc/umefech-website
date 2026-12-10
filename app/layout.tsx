@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
+import { pageSharing, siteOrigin } from '@/lib/site-metadata';
 import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/newsreader';
 import '@fontsource-variable/newsreader/wght-italic.css';
 import './globals.css';
 export const metadata: Metadata = {
+ metadataBase: siteOrigin,
+ ...pageSharing('Propuesta para UMEFCH · Code Roasters S.A.', 'Identidad visual, sitio web y digitalización de expedientes para UMEFCH.', '/'),
  title: 'Propuesta comercial | UMEFCH · Code Roasters S.A.',
  description: 'Propuesta de identidad, sitio web y digitalización de expedientes para UMEFCH.',
  robots: { index: false, follow: false },

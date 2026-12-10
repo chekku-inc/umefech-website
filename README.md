@@ -13,3 +13,6 @@ Para la instalación de GitHub Pages, elegir GitHub Actions como fuente. El work
 Las vistas usan fotos de stock debidamente rotuladas y Parque Valle como referencia en Google Maps, no como ubicación de la clínica. Los servicios, el equipo y la galería son contenido de demostración. El simulador de cita no recoge datos ni llama a un servidor.
 
 Los artículos son material de demostración, con fuentes y revisión clínica pendiente. El recorrido y los testimonios son ficticios. WhatsApp solo abre la vista previa mientras no se configure `NEXT_PUBLIC_UMEFCH_WHATSAPP` con un número oficial confirmado en formato internacional (504 + ocho dígitos). Para citas reales aún falta confirmar el enlace del portal oficial.
+
+## Activos de marca
+La propuesta incluye un brand sheet en `/#marca`. Los vectores con tipografía convertida a curvas se guardan en `public/brand`. Se regeneran con `python3 scripts/generate-lockups.py` (fontTools). `npm run generate:brand` renderiza los PNG de 1200 × 630 con `ImageResponse` de Next.js. Los PNG, sus textos alternativos y los iconos se incluyen como archivos de metadatos del App Router para servirlos sin runtime en GitHub Pages. Las tipografías estáticas de generación se derivan de las fuentes abiertas del sitio; sus licencias OFL están en `scripts/brand-fonts`.

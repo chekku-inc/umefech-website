@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Brand } from '@/components/brand';
+import { BrandSheet } from '@/components/brand-sheet';
 import { PrintButton } from '@/components/print-button';
 import { LogoField } from '@/components/logo-field';
 import { proposal as p, deposit, initialPayment, money } from '@/lib/proposal';
@@ -9,7 +10,7 @@ export default function Proposal() {
     <a className="skip" href="#contenido">Saltar al contenido</a>
     <header className="paper-header wrap">
       <strong>{p.provider}</strong>
-      <nav aria-label="Propuesta"><a href="#inversion">Inversión</a><PrintButton /></nav>
+      <nav aria-label="Propuesta"><a href="#inversion">Inversión</a><a href="#marca">Marca</a><PrintButton /></nav>
     </header>
     <main id="contenido" className="paper wrap">
       <section className="paper-hero">
@@ -23,7 +24,7 @@ export default function Proposal() {
       <section className="paper-section" id="alcance">
         <h2>Alcance</h2>
         <div className="paper-columns">
-          <article><h3>Identidad visual</h3><p>Vectorización del isotipo existente, versiones del logo, paleta y tipografías.</p></article>
+          <article><h3>Identidad visual</h3><p>Vectorización del isotipo, logotipos horizontal, vertical e invertido, paleta y tipografías, favicon y tarjetas para compartir.</p></article>
           <article><h3>Sitio web</h3><p>Presentación de la unidad, sus servicios y equipo. Ubicación, contacto y acceso a citas cuando se confirme el canal.</p></article>
           <article><h3>Sidedoktor</h3><p>Configuración de la cuenta, capacitación y migración de expedientes de Word, con revisión de los datos trasladados.</p></article>
         </div>
@@ -50,6 +51,7 @@ export default function Proposal() {
         <div><h2>Para empezar: {money(initialPayment)}</h2><p>{money(deposit)} de anticipo del sitio (50 %) y {money(p.onboarding)} de implementación de Sidedoktor. El saldo del sitio es de {money(p.website - deposit)} y la mensualidad se paga por separado.</p><p>Una vez aprobado el alcance, coordinamos el material del sitio y un canal seguro para recibir los expedientes de Word.</p></div>
         <Brand />
       </section>
+      <BrandSheet />
     </main>
     <footer className="wrap paper-footer"><span>{p.provider}</span><span>Propuesta para {p.brand}</span></footer>
   </>;

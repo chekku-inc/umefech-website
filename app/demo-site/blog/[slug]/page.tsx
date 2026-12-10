@@ -1,3 +1,4 @@
+import { pageSharing } from '@/lib/site-metadata';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Brand } from '@/components/brand';
@@ -11,7 +12,8 @@ export function generateStaticParams() {
 export async function generateMetadata({params}:{params: Promise<{slug:string}>}) {
   const {slug} = await params;
   const article = articles.find(entry=>entry.slug===slug);
-  return {title:article?.title,description:article?.summary};
+  if (!article) return {};
+  return {title:article.title,description:article.summary,...pageSharing(`${article.title} · UMEFCH`,article.summary,`/demo-site/blog/${slug}/`,'article')};
 }
 export default async function Article({params}:{params: Promise<{slug:string}>}) {
   const {slug} = await params;
