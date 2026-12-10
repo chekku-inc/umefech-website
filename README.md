@@ -1,0 +1,11 @@
+# UMEF Choluteca
+
+- `/`: propuesta comercial de Code Roasters.
+- `/demo-site/`: diseño editorial claro, basado en el demo original.
+- `/demo-site/inmersivo/`: alternativa a partir del azul del logotipo.
+
+El sitio institucional es una vista previa; no contiene datos de pacientes, información clínica no verificada ni enlaces para reservar. Los diseños no se deben confundir con el sitio de la clínica en producción.
+
+## Desarrollo
+Node.js 22: `npm ci`, `npm run dev`, `npm run typecheck` y `npm run build`.
+Para la instalación de GitHub Pages, elegir GitHub Actions como fuente. El workflow exporta el contenido estático a `out/` e incorpora el prefijo de Pages de forma automática. Su URL es pública, aunque los borradores declaran noindex.

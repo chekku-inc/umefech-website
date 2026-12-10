@@ -1,0 +1,39 @@
+:root {
+  --brand-primary: #0755a0;
+  --brand-hover: #064582;
+  --ink: #1e2f4d;
+  --muted: #526477;
+  --canvas: #f9f6f0;
+  --surface: #ffffff;
+  --mist: #e3ecf4;
+  --aqua: #86c7be;
+  --border: #d5dfe8;
+  --error: #b42318;
+  --success: #176b53;
+  --font-heading: 'Newsreader', Georgia, serif;
+  --font-wordmark: 'DM Sans', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --text-display: clamp(2.75rem, 2rem + 2.5vw, 4.75rem);
+  --text-h2: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem);
+  --text-h3: clamp(1.375rem, 1.2rem + .5vw, 1.625rem);
+  --text-body: 1rem;
+  --leading-display: 1.02;
+  --leading-body: 1.65;
+  --tracking-display: -.035em;
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 64px;
+  --space-9: 96px; --space-10: 128px;
+  --section-space: clamp(56px, 8vw, 128px);
+  --page-gutter: clamp(24px, 4.5vw, 64px);
+  --container-max: 1280px;
+  --prose-max: 720px;
+  --radius-control: 4px;
+  --radius-panel: 6px;
+  --radius-image: 0px;
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-ease: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --motion-fast: 0ms; --motion-normal: 0ms; }
+}
