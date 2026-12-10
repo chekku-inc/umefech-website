@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import { Brand } from './brand';
 import { DemoPhoto } from './demo-photo';
-import { DemoBooking, DemoGallery, DemoServices } from './demo-interactions';
+import { DemoBooking, DemoGallery, DemoServices, DemoWhatsApp } from './demo-interactions';
+import { FetalStory } from './fetal-story';
+import { ArticleGrid } from './demo-blog';
 import { mapEmbed, mapLink, photos, questions } from '@/lib/demo-clinic';
 
 const visit = [
@@ -18,10 +20,10 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
       <div className="clinic-nav wrap">
         <a href="#um-content" aria-label="Inicio UMEFCH"><Brand /></a>
         <nav aria-label="Navegación del sitio">
-          <a href="#servicios">Servicios</a><a href="#visita">Tu visita</a>
-          <a href="#instalaciones">Instalaciones</a><a href="#ubicacion">Ubicación</a>
+          <a href="#servicios">Servicios</a><a href="#recorrido">Recorrido</a><a href="#visita">Tu visita</a>
+          <a href="#ubicacion">Ubicación</a><Link href="/demo-site/blog/">Artículos</Link>
         </nav>
-        <a className="button clinic-nav-appointment" href="#citas">Citas</a>
+        <a className="button clinic-nav-appointment" href="#citas">Agendar en línea</a>
       </div>
     </header>
     <main id="um-content">
@@ -30,7 +32,7 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
           <div className="clinic-hero-copy">
             {editorial ? <h1>Cada embarazo,<br/><em>una historia<br/> que cuidar.</em></h1> : <h1>Medicina<br/> materno fetal</h1>}
             <p>{editorial ? 'Medicina materno fetal en Choluteca. Un espacio para conversar sobre tu embarazo, revisar tus estudios y entender los siguientes pasos.' : 'UMEFCH · Unidad de Medicina Materno Fetal de Choluteca.'}</p>
-            <a className="button" href="#citas">Explorar citas <span aria-hidden="true">↗</span></a>
+            <a className="button" href="#citas">Agendar en línea <span aria-hidden="true">↗</span></a>
           </div>
           <DemoPhoto name={editorial ? 'consult' : 'talk'} className="clinic-hero-photo clinic-parallax" priority
             sizes={editorial ? '(max-width: 720px) 100vw, 55vw' : '100vw'} />
@@ -50,6 +52,8 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
           <DemoServices />
         </div>
       </section>
+
+      <FetalStory />
 
       <section className="wrap clinic-section clinic-visit" id="visita">
         <div className="clinic-visit-sticky"><h2>Antes, durante y después de tu visita</h2>
@@ -71,6 +75,21 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
         <div className="clinic-team-info"><h3>Medicina materno fetal</h3><p>Perfil de la persona especialista, con formación y fotografía por confirmar.</p><h3>Atención a pacientes</h3><p>Orientación para organizar la visita, preparar los documentos y consultar cómo se entregará el informe.</p></div>
       </section>
 
+      <section className="clinic-testimonials" id="testimonios">
+        <div className="wrap clinic-section clinic-testimonial-grid">
+          <div><h2>Experiencias de pacientes</h2><p>Testimonios ficticios para mostrar el diseño. No corresponden a pacientes ni describen resultados de UMEFCH.</p></div>
+          <div>
+            <figure><blockquote>«Me sirvió llegar con mis estudios anteriores y una lista corta de preguntas.»</blockquote><figcaption>Primera visita · ejemplo ficticio</figcaption></figure>
+            <figure><blockquote>«Al salir sabía qué informe llevar a mi siguiente consulta.»</blockquote><figcaption>Después de la evaluación · ejemplo ficticio</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section className="wrap clinic-section clinic-home-blog" id="articulos">
+        <header className="clinic-section-head"><h2>Artículos</h2><Link href="/demo-site/blog/" className="clinic-link">Ver todos ↗</Link></header>
+        <ArticleGrid />
+      </section>
+
       <section className="clinic-faq" id="preguntas">
         <div className="wrap clinic-section clinic-faq-grid">
           <h2>Preguntas frecuentes</h2>
@@ -88,7 +107,7 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
 
       <section id="citas" className="clinic-booking">
         <div className="wrap clinic-section clinic-booking-grid">
-          <div><h2>Prueba la reserva</h2><p>Elige un horario de ejemplo para ver cómo funcionaría. Este demo no solicita datos personales ni envía citas.</p></div>
+          <div><h2>Agenda en línea</h2><p>Prueba cómo se vería la reserva. Elige un horario de ejemplo; este demo no pide datos personales ni envía citas.</p></div>
           <DemoBooking />
         </div>
       </section>
@@ -101,6 +120,7 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
         <li>Viktorya Sergeeva, Pexels: <a href={photos.room.source}>Sala de exploración</a>.</li>
       </ul></details>
     </footer>
+    <DemoWhatsApp className="clinic-whatsapp-float" />
     <aside className="clinic-preview" aria-label="Controles del demo">
       <div className="wrap clinic-preview-inner">
         <Link href="/">← Propuesta</Link>

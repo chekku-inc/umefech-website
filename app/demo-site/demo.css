@@ -87,11 +87,11 @@
   .clinic-hero-copy{animation:clinic-arrive .82s cubic-bezier(.22,1,.36,1) both}
   @supports(animation-timeline:view()){
     .clinic-parallax{view-timeline:--clinic-photo block}
-    .clinic-parallax .clinic-photo-plane{inset:-9% 0;animation:clinic-parallax linear both;animation-timeline:--clinic-photo;animation-range:entry 0% exit 100%}
+    .clinic-parallax .clinic-photo-plane{inset:-17% 0;animation:clinic-parallax linear both;animation-timeline:--clinic-photo;animation-range:entry 0% exit 100%}
   }
 }
 @keyframes clinic-arrive{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-@keyframes clinic-parallax{from{transform:translateY(-7%)}to{transform:translateY(7%)}}
+@keyframes clinic-parallax{from{transform:translateY(-12%)}to{transform:translateY(12%)}}
 @media(max-width:770px){
   .clinic-nav{display:grid;grid-template-columns:1fr auto;gap:.65rem;padding-block:.72rem}
   .clinic-nav nav{grid-row:2;grid-column:1/-1;justify-content:flex-start;gap:.35rem clamp(.6rem,3vw,1.25rem);flex-wrap:wrap;font-size:.82rem;border-top:1px solid var(--border);padding-top:.6rem}
@@ -111,3 +111,76 @@
   .clinic-location iframe{min-height:300px}
   .clinic-preview-inner,.clinic-preview nav{gap:.6rem}
 }
+
+/* The illustrated case is driven by actual scroll position, not a timer. */
+.clinic-story{background:#0d263e;color:#f3f7f5;padding-bottom:clamp(42px,7vw,98px)}
+.clinic-story-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:1.5rem;align-items:end;padding-bottom:clamp(25px,4vw,54px)}
+.clinic-story-head p{color:#d3e2ee;font-size:clamp(1rem,1.4vw,1.16rem)}
+.clinic-story-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(22px,7vw,92px)}
+.clinic-story-visual{position:sticky;top:1.9rem;align-self:start;z-index:2}
+.clinic-story-scene{position:relative;overflow:hidden;isolation:isolate;background:#142f4a;border:1px solid #87b8c95c}
+.clinic-story-svg{display:block;width:100%;height:auto;max-height:49svh}
+.story-orbit{transform:translateY(var(--story-shift,0))}
+.story-shot{opacity:0;transform:translateY(20px) scale(.97);transform-origin:center;transition:opacity .35s ease,transform .55s cubic-bezier(.22,1,.36,1)}
+[data-stage="0"] .story-ref,[data-stage="1"] .story-scan,[data-stage="2"] .story-report{opacity:1;transform:none}
+.story-sweep{transform-origin:267px 104px}
+[data-stage="1"] .story-sweep{animation:clinic-scan-in .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes clinic-scan-in{from{transform:scaleX(.15);opacity:.05}to{transform:scaleX(1);opacity:.56}}
+.clinic-story-caption{position:absolute;bottom:10px;right:10px;color:#eef7f5;background:#0d263e;padding:.19rem .45rem;font-size:.69rem}
+.clinic-story-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0d263e}
+.clinic-story-nav a{padding:.75rem .35rem;text-align:center;text-decoration:none;color:#cee3ef;font-size:clamp(.72rem,1.55vw,.96rem)}
+.clinic-story-nav a[aria-current=step]{color:white;background:#203d55;font-weight:690}
+.clinic-story-progress{height:3px;background:#31526d}
+.clinic-story-progress span{display:block;height:100%;background:#a5ded5;transform-origin:left;transform:scaleX(var(--story-progress,0))}
+.clinic-story-steps{margin:0;padding:0;list-style:none}
+.clinic-story-steps li{display:flex;flex-direction:column;justify-content:center;min-height:55svh;padding:1.5rem 0;border-top:1px solid #a7c1d04d;scroll-margin-top:36svh}
+.clinic-story-steps h3{font:450 clamp(2rem,3.7vw,3.6rem)/1.02 var(--font-heading);max-width:16ch;color:#f2f7f4}
+.clinic-story-steps p{margin-top:.8rem;color:#d3e2ee;max-width:44ch}
+.clinic-story-steps li[data-active=true] h3{color:#c2f1e6}
+.clinic-testimonials{background:#e5edf0}
+.clinic-testimonial-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,5.5vw,85px)}
+.clinic-testimonial-grid h2+p{margin-top:1rem}
+.clinic-testimonial-grid figure{margin:0;padding:1.05rem 0 1.6rem;border-top:1px solid #9eb1bf}
+.clinic-testimonial-grid blockquote{margin:0 0 .7rem;color:var(--night);font:450 clamp(1.56rem,2.9vw,2.55rem)/1.2 var(--font-heading)}
+.clinic-testimonial-grid figcaption,.clinic-article-notice{color:var(--quiet);font-size:.87rem}
+.clinic-article-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3.2vw,48px)}
+.clinic-article-link{display:block;text-decoration:none}
+.clinic-article-link:hover h3{text-decoration:underline;text-underline-offset:.16em}
+.clinic-article-link h3{margin:.8rem 0 .45rem}
+.clinic-article-link h3 span{white-space:nowrap}
+.clinic-article-link p{color:var(--quiet)}
+.clinic-article-link .clinic-photo{min-height:145px;aspect-ratio:1.55}
+.clinic-blog-intro{margin:1.1rem 0 1.5rem;font-size:1.16rem}
+.clinic-article article{max-width:850px;margin-inline:auto}
+.clinic-article h1{font-size:clamp(2.8rem,6vw,5.35rem)}
+.clinic-article .clinic-photo{margin-block:1.55rem;aspect-ratio:1.9}
+.clinic-article article>section,.clinic-article article>footer{margin-top:2rem}
+.clinic-article article>section h2,.clinic-article footer h2{font-size:clamp(1.8rem,2.6vw,2.7rem);margin-bottom:.6rem}
+.clinic-whatsapp{display:inline-flex;align-items:center;gap:.5rem;border:1px solid #2e755b;background:#145641;color:white;text-decoration:none;font-weight:680;font-size:.83rem;padding:.62rem .85rem;box-shadow:0 3px 9px #172f4822}
+.clinic-whatsapp:hover{background:#0d4130}
+.clinic-whatsapp-float{position:fixed;z-index:4;right:clamp(12px,3vw,38px);bottom:calc(59px + env(safe-area-inset-bottom))}
+.clinic-wa-dialog{width:min(450px,calc(100% - 28px));border:1px solid var(--border);color:var(--night);padding:1.4rem;background:#fffefa}
+.clinic-wa-dialog::backdrop{background:#0d263eb0}
+.clinic-wa-dialog h2{font-size:2.25rem}.clinic-wa-dialog p{margin:.55rem 0 .95rem}
+.clinic-wa-dialog label{display:block;font-size:.88rem;font-weight:680}
+.clinic-wa-dialog textarea{width:100%;border:1px solid #a9bdca;color:var(--night);font:inherit;padding:.55rem;margin-top:.35rem;resize:vertical}
+.clinic-wa-dialog>div{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.65rem}
+.clinic-wa-dialog small{display:block;margin-top:.65rem}
+@media (max-width:770px){
+  .clinic-story-head,.clinic-story-grid,.clinic-testimonial-grid,.clinic-article-grid{grid-template-columns:minmax(0,1fr)}
+  .clinic-story-visual{top:0;background:#0d263e;padding-bottom:.2rem}
+  .clinic-story-svg{max-height:27svh}
+  .clinic-story-grid{gap:.8rem}
+  .clinic-story-steps li{min-height:44svh;scroll-margin-top:37svh;padding:1.2rem 0 1.5rem;justify-content:flex-start}
+  .clinic-story-steps p{padding-right:.4rem}
+  .clinic-whatsapp-float{right:12px;bottom:calc(57px + env(safe-area-inset-bottom))}
+  .clinic-whatsapp{font-size:.79rem;padding:.45rem .6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .story-orbit,.story-shot{transform:none;transition:none}
+  .clinic-story .story-sweep{animation:none!important}
+}
+.story-silhouette path{stroke-dasharray:115;stroke-dashoffset:115}
+[data-stage="1"] .story-silhouette path{animation:clinic-trace 1s .22s cubic-bezier(.22,1,.36,1) both}
+@keyframes clinic-trace{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){[data-stage="1"] .story-silhouette path{animation:none;stroke-dashoffset:0}}
