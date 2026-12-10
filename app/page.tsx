@@ -1,6 +1,56 @@
 import Link from 'next/link';
 import { Brand } from '@/components/brand';
 import { PrintButton } from '@/components/print-button';
+import { LogoField } from '@/components/logo-field';
 import { proposal as p, deposit, initialPayment, money } from '@/lib/proposal';
-const phases=[['01','Identidad y dirección visual','Vectorización del símbolo existente, definición de UMEF Choluteca como marca regional, versiones de logo, paleta cromática, tipografía y sistema de diseño.'],['02','Sitio web institucional','Diseño y desarrollo responsive en Next.js, presentación de la unidad, servicios y equipo con información aprobada, contacto, ubicación, SEO técnico y acceso a reservas cuando esté configurado.'],['03','Digitalización con Sidedoktor','Configuración del espacio de trabajo, capacitación y migración de expedientes existentes en Word hacia el sistema, con revisión de campos y validación de la información trasladada.']];
-export default function Proposal(){return <><a className="skip" href="#contenido">Saltar al contenido</a><header className="top wrap"><div className="roasters">code<span>roasters.</span><small>CODE ROASTERS S.A.</small></div><nav aria-label="Propuesta"><a href="#alcance">Alcance</a><a href="#inversion">Inversión</a><Link href="/demo-site/">Ver sitio demo</Link><PrintButton/></nav></header><main id="contenido"><section className="hero wrap"><div><p className="eyebrow">Propuesta comercial · UMEF Choluteca</p><h1>Una identidad digital.<br/><em>Una atención conectada.</em></h1><p className="lead">Diseño de marca, presencia web y transformación digital de la Unidad de Medicina Materno Fetal Choluteca.</p><Link className="button" href="/demo-site/">Ver cómo se vería el sitio <span aria-hidden="true">↗</span></Link></div><div className="brand-panel"><Brand large/><p>Identidad regional propuesta</p><span>{p.domain}</span></div></section><section className="band"><div className="wrap band-inner"><span>Preparado por <strong>Code Roasters S.A.</strong></span><span>Choluteca, Honduras</span><span>Propuesta en USD</span></div></section><section id="alcance" className="wrap section"><div className="section-intro"><p className="eyebrow">01 / Alcance del proyecto</p><h2>De la identidad<br/>a la operación clínica.</h2><p>Una solución integral para comunicar la especialidad de la unidad y organizar su información clínica en un entorno digital.</p></div><div className="phase-list">{phases.map(([n,title,desc])=><article className="phase" key={n}><span className="number">{n}</span><div><h3>{title}</h3><p>{desc}</p></div></article>)}</div></section><section className="brand-section"><div className="wrap section brand-grid"><div><p className="eyebrow">02 / Branding realizado</p><h2>Cada embarazo,<br/><em>una historia que cuidar.</em></h2><p>Una dirección médica editorial, sobria y humana. Conservamos la silueta original y construimos una identidad regional coherente para el sitio y futuras aplicaciones.</p><div className="swatches">{['#0755A0','#1E2F4D','#F9F6F0','#E3ECF4','#86C7BE'].map(color=><div key={color}><span style={{background:color}}/><small>{color}</small></div>)}</div><p className="type-note">Newsreader — titulares editoriales<br/>DM Sans — identidad e interfaz</p></div><figure><Brand large/><figcaption>Aplicación de identidad · símbolo vectorizado</figcaption></figure></div></section><section className="wrap section proposal-demo"><div><p className="eyebrow">Vista previa del sitio</p><h2>Dos maneras de presentar UMEF.</h2><p>Compara los diseños completos en tu teléfono o en escritorio.</p></div><div className="proposal-demo-links"><Link href="/demo-site/">01 Editorial <span aria-hidden="true">↗</span></Link><Link href="/demo-site/inmersivo/">02 Inmersivo <span aria-hidden="true">↗</span></Link></div></section><section id="inversion" className="wrap section"><p className="eyebrow">03 / Inversión</p><h2>Dos soluciones, un proyecto.</h2><div className="pricing"><article><p className="eyebrow">Presencia digital</p><h3>Sitio web + branding</h3><p className="price">{money(p.website)} <small>pago único</small></p><ul><li>Identidad visual y vectorización del logo</li><li>Diseño y desarrollo del sitio institucional</li><li>Hosting y dominio incluidos durante los primeros dos años</li><li>Renovación anual posterior: {money(p.annualRenewal)}, hosting y dominio incluidos</li></ul></article><article><p className="eyebrow">Gestión clínica</p><h3>Sidedoktor</h3><p className="price">{money(p.subscription)} <small>/ mes</small></p><ul><li>Suscripción mensual al sistema</li><li>Expedientes clínicos digitales y configuración inicial</li><li>Capacitación y migración de expedientes existentes en Word</li></ul><div className="fee"><span>Implementación, migración y capacitación<br/><small>Pago único</small></span><strong>{money(p.onboarding)}</strong></div></article></div><p className="note">El dominio propuesto está sujeto a disponibilidad. Los servicios clínicos, material fotográfico y datos de contacto se validarán con la unidad antes de publicar.</p></section><section className="payment"><div className="wrap section payment-grid"><div><p className="eyebrow">04 / Condiciones de inicio</p><h2>Comencemos<br/>a construir.</h2><p>Para iniciar el desarrollo web y la migración de expedientes, se requiere el 50% del sitio y el pago completo de la implementación de Sidedoktor.</p><p>El saldo del sitio web será de {money(p.website-deposit)}. La suscripción de {money(p.subscription)} mensuales es independiente del pago inicial.</p></div><div className="receipt"><div><span>Anticipo del sitio (50%)</span><strong>{money(deposit)}</strong></div><div><span>Implementación Sidedoktor (100%)</span><strong>{money(p.onboarding)}</strong></div><div className="total"><span>Total para iniciar</span><strong>{money(initialPayment)}</strong></div><small>USD · La mensualidad no está incluida en este anticipo.</small></div></div></section><section className="wrap section next"><p className="eyebrow">05 / Próximos pasos</p><h2>De la aprobación a la implementación.</h2><ol><li>Confirmar identidad, alcance y dominio.</li><li>Realizar el pago inicial de {money(initialPayment)}.</li><li>Recopilar contenido del sitio y expedientes Word mediante un canal seguro.</li><li>Desarrollar, configurar, migrar, capacitar y validar antes de la puesta en marcha.</li></ol><PrintButton/></section></main><footer className="wrap footer"><div className="roasters">code<span>roasters.</span><small>CODE ROASTERS S.A.</small></div><span>Propuesta para UMEF Choluteca · Honduras</span></footer></>}
+
+export default function Proposal() {
+  return <>
+    <a className="skip" href="#contenido">Saltar al contenido</a>
+    <header className="paper-header wrap">
+      <strong>{p.provider}</strong>
+      <nav aria-label="Propuesta"><a href="#inversion">Inversión</a><PrintButton /></nav>
+    </header>
+    <main id="contenido" className="paper wrap">
+      <section className="paper-hero">
+        <div>
+          <h1>Propuesta para<br/>UMEF Choluteca</h1>
+          <p>Identidad visual, sitio web y digitalización de expedientes para la Unidad de Medicina Materno Fetal de Choluteca.</p>
+          <Link className="button" href="/demo-site/">Ver el sitio demo <span aria-hidden="true">↗</span></Link>
+        </div>
+        <LogoField />
+      </section>
+      <section className="paper-section" id="alcance">
+        <h2>Alcance</h2>
+        <div className="paper-columns">
+          <article><h3>Identidad visual</h3><p>Vectorización del isotipo existente, versiones del logo, paleta y tipografías.</p></article>
+          <article><h3>Sitio web</h3><p>Presentación de la unidad, sus servicios y equipo. Ubicación, contacto y acceso a citas cuando se confirme el canal.</p></article>
+          <article><h3>Sidedoktor</h3><p>Configuración de la cuenta, capacitación y migración de expedientes de Word, con revisión de los datos trasladados.</p></article>
+        </div>
+      </section>
+      <section className="paper-section paper-previews">
+        <h2>Vistas del sitio</h2>
+        <nav aria-label="Versiones del demo"><Link href="/demo-site/">Editorial <span aria-hidden="true">↗</span></Link><Link href="/demo-site/inmersivo/">Azul profundo <span aria-hidden="true">↗</span></Link></nav>
+      </section>
+      <section className="paper-section" id="inversion">
+        <h2>Inversión</h2>
+        <table>
+          <caption>Importes en dólares estadounidenses</caption>
+          <thead><tr><th scope="col">Concepto</th><th scope="col">Importe</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sitio web e identidad visual<small>Incluye hosting y dominio por {p.hostingYears} años.</small></th><td>{money(p.website)}</td></tr>
+            <tr><th scope="row">Renovación de hosting y dominio<small>A partir del tercer año.</small></th><td>{money(p.annualRenewal)} / año</td></tr>
+            <tr><th scope="row">Implementación de Sidedoktor<small>Configuración, capacitación y migración. Pago único.</small></th><td>{money(p.onboarding)}</td></tr>
+            <tr><th scope="row">Suscripción a Sidedoktor</th><td>{money(p.subscription)} / mes</td></tr>
+          </tbody>
+        </table>
+        <p>Dominio propuesto: <strong>{p.domain}</strong>, sujeto a disponibilidad.</p>
+      </section>
+      <section className="paper-section paper-start">
+        <div><h2>Para empezar: {money(initialPayment)}</h2><p>{money(deposit)} de anticipo del sitio (50 %) y {money(p.onboarding)} de implementación de Sidedoktor. El saldo del sitio es de {money(p.website - deposit)} y la mensualidad se paga por separado.</p><p>Una vez aprobado el alcance, coordinamos el material del sitio y un canal seguro para recibir los expedientes de Word.</p></div>
+        <Brand />
+      </section>
+    </main>
+    <footer className="wrap paper-footer"><span>{p.provider}</span><span>Propuesta para {p.brand}</span></footer>
+  </>;
+}

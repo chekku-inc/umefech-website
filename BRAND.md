@@ -39,8 +39,9 @@ UMEF debe ser el identificador visual principal; Choluteca aporta diferenciació
 
 | Token | HEX | Uso |
 |---|---|---|
-| brand-primary | `#0755A0` | Logo, CTA, enlaces |
-| brand-hover | `#064582` | Hover de CTA |
+| brand-primary | `#12304E` | Fondos, CTA, enlaces |
+| brand-logo | `#0755A0` | Color original del isotipo |
+| brand-hover | `#0B2239` | Hover de CTA |
 | ink | `#1E2F4D` | Titulares y texto principal |
 | muted | `#526477` | Texto secundario |
 | canvas | `#F9F6F0` | Fondo editorial cálido |
