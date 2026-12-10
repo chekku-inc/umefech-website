@@ -43,8 +43,8 @@ export function BrandSheet() {
       <div><h3>Isotipo y favicon</h3><p>Símbolo para pestañas y avatares. El sitio incluye SVG, ICO y Apple Touch Icon de 180 px.</p>
       <p className="brand-sheet-links"><a href={`${path}/brand/logo.svg`} download>Isotipo SVG</a><a href={`${path}/brand/isotipo-invertido.svg`} download>Isotipo invertido</a><a href={`${path}/brand/favicon.svg`} download>Favicon SVG</a></p></div>
     </div>
-    <div className="brand-sheet-social"><h3>Imágenes al compartir enlaces</h3><p>Tarjetas de 1200 × 630 para la propuesta, las dos versiones del sitio y los artículos.</p>
-      <p className="brand-sheet-links"><a href={`${path}/opengraph-image.png`}>Propuesta</a><a href={`${path}/demo-site/opengraph-image.png`}>Editorial</a><a href={`${path}/demo-site/inmersivo/opengraph-image.png`}>Azul profundo</a><a href={`${path}/demo-site/blog/opengraph-image.png`}>Artículos</a></p>
+    <div className="brand-sheet-social"><h3>Imagen al compartir enlaces</h3><p>Una tarjeta de marca de 1200 × 630 identifica a UMEFCH en la propuesta, el sitio y los artículos.</p>
+      <p className="brand-sheet-links"><a href={`${path}/opengraph-image.png`}>Ver tarjeta Open Graph</a></p>
     </div>
   </section>;
 }

@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 const statement = 'Entender qué sigue también es parte del cuidado de tu embarazo.';
+const statementWords = statement.split(' ');
 
 export function ClinicScroll() {
   const statementRef = useRef<HTMLElement>(null);
@@ -23,8 +24,8 @@ export function ClinicScroll() {
       frame = 0;
       if (!element || media.matches) return;
       const top = element.getBoundingClientRect().top;
-      const start = innerHeight * .85;
-      const distance = innerHeight * .68;
+      const start = innerHeight * .70;
+      const distance = innerHeight * 1.04;
       const progress = Math.min(1, Math.max(0, (start - top) / distance));
       words.forEach((word, index) => {
         const percent = Math.min(1, Math.max(0, progress * words.length - index)) * 100;
@@ -82,14 +83,14 @@ export function ClinicScroll() {
   }, []);
 
   return <section id="enfoque" className="clinic-statement" ref={statementRef}>
-    <div className="wrap">
+    <div className="clinic-statement-stage"><div className="wrap">
       <p>
         <span className="clinic-sr-only">{statement}</span>
-        <span aria-hidden="true">{statement.split(' ').map((word, i) =>
-          <span key={i}><span className="clinic-fill-word" data-fill-word>{word}</span>{i < statement.split(' ').length - 1 ? ' ' : ''}</span>
+        <span aria-hidden="true">{statementWords.map((word, i) =>
+          <span key={i}><span className="clinic-fill-word" data-fill-word>{word}</span>{i < statementWords.length - 1 ? ' ' : ''}</span>
         )}</span>
       </p>
       <a className="clinic-statement-by" href="#equipo">Conoce al Dr. Pablo Martínez <span aria-hidden="true">↘</span></a>
-    </div>
+    </div></div>
   </section>;
 }

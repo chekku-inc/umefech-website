@@ -1,7 +1,8 @@
+import { bookingLink } from '@/lib/clinic-booking';
 import Link from 'next/link';
 import { Brand } from './brand';
 import { DemoPhoto } from './demo-photo';
-import { DemoBooking, DemoGallery, DemoServices, DemoWhatsApp } from './demo-interactions';
+import { DemoGallery, DemoServices, DemoWhatsApp } from './demo-interactions';
 import { FetalStory } from './fetal-story';
 import { ArticleGrid } from './demo-blog';
 import { ClinicScroll } from './clinic-scroll';
@@ -24,7 +25,7 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
           <a href="#servicios">Servicios</a><a href="#recorrido">Recorrido</a><a href="#visita">Tu visita</a>
           <a href="#ubicacion">Ubicación</a><Link href="/demo-site/blog/">Artículos</Link>
         </nav>
-        <a className="button clinic-nav-appointment" href="#citas">Agendar en línea</a>
+        <a className="button clinic-nav-appointment" href={bookingLink ?? "#citas"}>Agendar en línea</a>
       </div>
     </header>
     <main id="um-content">
@@ -34,13 +35,13 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
             {editorial ? <h1>Cada embarazo,<br/><em>una historia<br/> que cuidar.</em></h1> : <h1>Medicina<br/> materno fetal</h1>}
             <p>{editorial ? 'Medicina materno fetal en Choluteca. Un espacio para conversar sobre tu embarazo, revisar tus estudios y entender los siguientes pasos.' : 'UMEFCH · Unidad de Medicina Materno Fetal de Choluteca.'}</p>
             <a className="clinic-hero-doctor" href="#equipo"><strong>Dr. Pablo Martínez</strong><span>Especialista en medicina fetal</span></a>
-            <a className="button" href="#citas">Agendar en línea <span aria-hidden="true">↗</span></a>
+            <a className="button" href={bookingLink ?? "#citas"}>Agendar en línea <span aria-hidden="true">↗</span></a>
           </div>
           <DemoPhoto name={editorial ? 'consult' : 'talk'} className="clinic-hero-photo clinic-parallax" priority
             sizes={editorial ? '(max-width: 720px) 100vw, 55vw' : '100vw'} />
         </div>
       </section>
-      <div className="clinic-notice"><div className="wrap"><strong>Demostración:</strong> las fotos, los servicios y la ubicación son de referencia. No se ofrecen citas desde este sitio.</div></div>
+      <div className="clinic-notice"><div className="wrap"><strong>Demostración:</strong> Fotos, servicios y ubicación de referencia. La agenda se gestiona en PsyDoctor.</div></div>
 
       <ClinicScroll />
 
@@ -113,9 +114,10 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
       </section>
 
       <section id="citas" className="clinic-booking">
-        <div className="wrap clinic-section clinic-booking-grid">
-          <div><h2>Agenda en línea</h2><p>Prueba cómo se vería la reserva. Elige un horario de ejemplo; este demo no pide datos personales ni envía citas.</p></div>
-          <DemoBooking />
+        <div className="wrap clinic-section clinic-booking-link">
+          <div><h2>Agenda en línea</h2>
+            <p>{bookingLink ? 'Consulta la disponibilidad y reserva en la agenda de UMEFCH en PsyDoctor.' : 'Las citas se gestionan en PsyDoctor. Falta enlazar la agenda oficial de UMEFCH.'}</p></div>
+          {bookingLink && <a className="button" href={bookingLink}>Abrir agenda en PsyDoctor <span aria-hidden="true">↗</span></a>}
         </div>
       </section>
     </main>

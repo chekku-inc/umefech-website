@@ -43,22 +43,6 @@ export function DemoGallery() {
   </div>;
 }
 
-export function DemoBooking() {
-  const [time, setTime] = useState('');
-  const [complete, setComplete] = useState(false);
-  return <div className="clinic-booking-body">
-    {complete ? <div role="status"><h3>Así se vería la confirmación</h3><p>Seleccionaste las <strong>{time}</strong> en el demo. No reservaste una cita y no se enviaron datos.</p><button className="button outline" type="button" onClick={() => {setTime('');setComplete(false);}}>Probar otra vez</button></div>
-      : <form onSubmit={event => { event.preventDefault(); if (time) setComplete(true); }}>
-        <label htmlFor="demo-time">Horario de ejemplo</label>
-        <select id="demo-time" value={time} onChange={event => setTime(event.target.value)} required>
-          <option value="">Selecciona un horario</option>
-          <option>9:00 a. m.</option><option>10:30 a. m.</option><option>2:00 p. m.</option>
-        </select>
-        <button className="button" disabled={!time}>Simular confirmación</button>
-      </form>}
-  </div>;
-}
-
 const sampleMessage = 'Hola, quisiera información para agendar una consulta de medicina materno fetal en UMEFCH.';
 const clinicNumber = process.env.NEXT_PUBLIC_UMEFCH_WHATSAPP || '';
 const validClinicNumber = /^504\d{8}$/.test(clinicNumber);

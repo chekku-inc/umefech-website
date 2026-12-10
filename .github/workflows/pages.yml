@@ -28,6 +28,7 @@ jobs:
       - run: npm run typecheck
       - run: npm run build
         env:
+          UMEFCH_BOOKING_URL: ${{ vars.UMEFCH_BOOKING_URL }}
           UMEFCH_SITE_URL: ${{ steps.pages.outputs.base_url }}
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           NEXT_PUBLIC_PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}

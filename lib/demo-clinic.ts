@@ -20,5 +20,5 @@ export const questions = [
   ['¿Necesito una orden médica?', 'Depende del tipo de consulta o estudio. Esta pregunta se responderá con el protocolo de la unidad antes de habilitar las citas.'],
   ['¿Puedo llegar con un acompañante?', 'La unidad confirmará su política de acompañantes con el canal de citas definitivo.'],
   ['¿Cómo recibiré los resultados?', 'La clínica confirmará cómo entrega los informes. Este demo no recibe ni almacena documentos clínicos.'],
-  ['¿Ya puedo reservar por este sitio?', 'No. Puedes recorrer una reserva de ejemplo, pero no se aparta ningún horario ni se envían datos.'],
+  ['¿Dónde se agenda una cita?', 'Las citas se gestionan en la agenda en línea de PsyDoctor. Este sitio no selecciona horarios ni recoge datos de pacientes.'],
 ] as const;
