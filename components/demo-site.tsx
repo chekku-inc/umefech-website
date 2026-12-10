@@ -1,33 +1,107 @@
 import Link from 'next/link';
 import { Brand } from './brand';
-import { LogoField } from './logo-field';
+import { DemoPhoto } from './demo-photo';
+import { DemoBooking, DemoGallery, DemoServices } from './demo-interactions';
+import { mapEmbed, mapLink, photos, questions } from '@/lib/demo-clinic';
+
+const visit = [
+  ['Antes', 'Reúne los informes que ya tienes.', 'Trae tus ultrasonidos anteriores, resultados y referencia si cuentas con una. Puedes anotar tus preguntas antes de llegar.'],
+  ['En consulta', 'Conversa sobre el motivo de tu visita.', 'El equipo revisa contigo los antecedentes y explica qué información puede aportar la evaluación que te indicaron.'],
+  ['Al salir', 'Aclara cómo recibirás el informe.', 'Pregunta cuándo estará disponible, cómo compartirlo con tu médico tratante y si corresponde un control posterior.'],
+] as const;
 
 export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
   const editorial = variant === 'editorial';
   return <div className={`clinic clinic-${variant}`}>
     <a className="skip" href="#um-content">Saltar al contenido</a>
-    <header className="clinic-nav wrap">
-      <a href="#um-content" aria-label="Inicio UMEF Choluteca"><Brand /></a>
-      <nav aria-label="Navegación del sitio"><a href="#unidad">La unidad</a><a href="#visita">Tu visita</a><a href="#contacto">Contacto</a></nav>
+    <header className="clinic-header">
+      <div className="clinic-nav wrap">
+        <a href="#um-content" aria-label="Inicio UMEFCH"><Brand /></a>
+        <nav aria-label="Navegación del sitio">
+          <a href="#servicios">Servicios</a><a href="#visita">Tu visita</a>
+          <a href="#instalaciones">Instalaciones</a><a href="#ubicacion">Ubicación</a>
+        </nav>
+        <a className="button clinic-nav-appointment" href="#citas">Citas</a>
+      </div>
     </header>
     <main id="um-content">
-      <section className="clinic-hero">
+      <section id="inicio" className="clinic-hero">
         <div className="wrap clinic-hero-grid">
-          <div>
-            {editorial ? <h1>Cada embarazo,<br/><em>una historia que cuidar.</em></h1> : <h1>Medicina<br/> materno fetal</h1>}
-            <p>{editorial ? 'Unidad de Medicina Materno Fetal · Choluteca, Honduras.' : 'UMEF Choluteca, Honduras.'}</p>
-            <a className="button" href="#visita">Prepara tu visita <span aria-hidden="true">↓</span></a>
+          <div className="clinic-hero-copy">
+            {editorial ? <h1>Cada embarazo,<br/><em>una historia<br/> que cuidar.</em></h1> : <h1>Medicina<br/> materno fetal</h1>}
+            <p>{editorial ? 'Medicina materno fetal en Choluteca. Un espacio para conversar sobre tu embarazo, revisar tus estudios y entender los siguientes pasos.' : 'UMEFCH · Unidad de Medicina Materno Fetal de Choluteca.'}</p>
+            <a className="button" href="#citas">Explorar citas <span aria-hidden="true">↗</span></a>
           </div>
-          <LogoField />
+          <DemoPhoto name={editorial ? 'consult' : 'talk'} className="clinic-hero-photo clinic-parallax" priority
+            sizes={editorial ? '(max-width: 720px) 100vw, 55vw' : '100vw'} />
         </div>
       </section>
-      <div className="wrap clinic-content">
-        <section id="unidad"><h2>La unidad</h2><p>UMEF es la Unidad de Medicina Materno Fetal de Choluteca.</p></section>
-        <section id="visita"><h2>Tu visita</h2><p>Si ya tienes estudios previos, llévalos a tu consulta junto con las preguntas que quieras conversar con el equipo.</p></section>
-        <section id="contacto"><h2>Contacto</h2><p>Choluteca, Honduras.</p><p>Los horarios, la dirección y el canal de citas se agregarán cuando la unidad los confirme.</p></section>
-      </div>
+      <div className="clinic-notice"><div className="wrap"><strong>Demostración:</strong> las fotos, los servicios y la ubicación son de referencia. No se ofrecen citas desde este sitio.</div></div>
+
+      <section className="wrap clinic-section clinic-intro" id="unidad">
+        <div><h2>Consulta y seguimiento en Choluteca</h2></div>
+        <div><p>La Unidad de Medicina Materno Fetal de Choluteca (UMEFCH) reúne en este sitio la información que una paciente necesita antes de visitar la unidad: qué tipos de evaluación puede consultar, qué preparar y cómo dar seguimiento a sus resultados.</p>
+        <a href="#visita" className="clinic-link">Qué llevar a tu visita <span aria-hidden="true">↘</span></a></div>
+      </section>
+
+      <section className="clinic-services" id="servicios">
+        <div className="wrap clinic-section">
+          <header className="clinic-section-head"><h2>Servicios</h2><p>Ejemplos de cómo se presentarán las consultas y los estudios. El catálogo definitivo lo confirmará la unidad.</p></header>
+          <DemoServices />
+        </div>
+      </section>
+
+      <section className="wrap clinic-section clinic-visit" id="visita">
+        <div className="clinic-visit-sticky"><h2>Antes, durante y después de tu visita</h2>
+          <DemoPhoto name="ultrasound" className="clinic-parallax clinic-visit-photo" /></div>
+        <div className="clinic-visit-steps">
+          {visit.map(([step, title, body]) => <article key={step}><p className="clinic-step-name">{step}</p><h3>{title}</h3><p>{body}</p></article>)}
+        </div>
+      </section>
+
+      <section id="instalaciones" className="clinic-facilities">
+        <div className="wrap clinic-section clinic-facilities-grid">
+          <div><h2>Conoce el consultorio</h2><p>Una vista del recorrido que podrá hacer la paciente antes de llegar. Estas fotos no pertenecen a UMEFCH y se reemplazarán por las de la unidad.</p></div>
+          <DemoGallery />
+        </div>
+      </section>
+
+      <section className="wrap clinic-section clinic-team" id="equipo">
+        <div><h2>Equipo médico</h2><p>Este espacio mostrará quién realiza las evaluaciones y cómo se coordina el seguimiento con el profesional que lleva tu embarazo.</p></div>
+        <div className="clinic-team-info"><h3>Medicina materno fetal</h3><p>Perfil de la persona especialista, con formación y fotografía por confirmar.</p><h3>Atención a pacientes</h3><p>Orientación para organizar la visita, preparar los documentos y consultar cómo se entregará el informe.</p></div>
+      </section>
+
+      <section className="clinic-faq" id="preguntas">
+        <div className="wrap clinic-section clinic-faq-grid">
+          <h2>Preguntas frecuentes</h2>
+          <div>{questions.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+        </div>
+      </section>
+
+      <section className="wrap clinic-section clinic-location" id="ubicacion">
+        <div><h2>Ubicación</h2><p><strong>Centro de Choluteca, Honduras</strong></p>
+          <p>El mapa usa Parque Valle como punto de referencia del demo. <strong>No es la dirección del consultorio.</strong></p>
+          <a href={mapLink} target="_blank" rel="noreferrer" className="clinic-link">Ver referencia en Google Maps <span aria-hidden="true">↗</span></a>
+        </div>
+        <iframe src={mapEmbed} title="Google Maps: Parque Valle, ubicación de referencia del demo" loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
+      </section>
+
+      <section id="citas" className="clinic-booking">
+        <div className="wrap clinic-section clinic-booking-grid">
+          <div><h2>Prueba la reserva</h2><p>Elige un horario de ejemplo para ver cómo funcionaría. Este demo no solicita datos personales ni envía citas.</p></div>
+          <DemoBooking />
+        </div>
+      </section>
     </main>
-    <footer className="clinic-preview">
+    <footer className="clinic-footer wrap">
+      <a href="#inicio" aria-label="Volver al inicio"><Brand /></a>
+      <nav aria-label="Secciones de UMEFCH"><a href="#equipo">Equipo médico</a><a href="#preguntas">Preguntas frecuentes</a><a href="#ubicacion">Ubicación</a></nav>
+      <details className="clinic-credits"><summary>Créditos de las fotos de referencia</summary><ul>
+        <li>MART PRODUCTION, Pexels: <a href={photos.consult.source}>Consulta</a>, <a href={photos.talk.source}>Conversación</a>, <a href={photos.ultrasound.source}>Ultrasonido</a>, <a href={photos.evaluation.source}>Evaluación</a>.</li>
+        <li>Viktorya Sergeeva, Pexels: <a href={photos.room.source}>Sala de exploración</a>.</li>
+      </ul></details>
+    </footer>
+    <aside className="clinic-preview" aria-label="Controles del demo">
       <div className="wrap clinic-preview-inner">
         <Link href="/">← Propuesta</Link>
         <nav aria-label="Comparar diseños">
@@ -35,6 +109,6 @@ export function DemoSite({ variant }: { variant: 'editorial' | 'inmersivo' }) {
           <Link href="/demo-site/inmersivo/" aria-current={!editorial ? 'page' : undefined}>Azul profundo</Link>
         </nav>
       </div>
-    </footer>
+    </aside>
   </div>;
 }

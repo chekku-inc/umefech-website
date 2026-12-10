@@ -1,6 +1,6 @@
 export const proposal = {
   provider: 'Code Roasters S.A.', client: 'Unidad de Medicina Materno Fetal Choluteca',
-  brand: 'UMEF Choluteca', domain: 'umefcholuteca.com',
+  brand: 'UMEFCH', domain: 'umefcholuteca.com',
   website: 800, depositRate: 0.5, hostingYears: 2, annualRenewal: 150,
   onboarding: 300, subscription: 79,
 } as const;

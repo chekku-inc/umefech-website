@@ -14,7 +14,7 @@ export default function Proposal() {
     <main id="contenido" className="paper wrap">
       <section className="paper-hero">
         <div>
-          <h1>Propuesta para<br/>UMEF Choluteca</h1>
+          <h1>Propuesta para<br/>UMEFCH</h1>
           <p>Identidad visual, sitio web y digitalización de expedientes para la Unidad de Medicina Materno Fetal de Choluteca.</p>
           <Link className="button" href="/demo-site/">Ver el sitio demo <span aria-hidden="true">↗</span></Link>
         </div>

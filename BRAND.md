@@ -7,8 +7,8 @@
 
 | Campo | Definición |
 |---|---|
-| Marca corta | UMEF |
-| Marca regional | UMEF Choluteca |
+| Marca corta | UMEFCH |
+| Marca regional | UMEFCH |
 | Nombre completo | Unidad de Medicina Materno Fetal Choluteca |
 | Dominio preferido | `umefcholuteca.com` (propuesto, disponibilidad pendiente) |
 | Alternativas | `umefhn.com`, `ummefe.com` (pendientes de aprobación) |
@@ -18,7 +18,7 @@
 | Promesa editorial | Cada embarazo, una historia que cuidar. |
 | Personalidad | Humana, precisa, serena, especializada |
 
-UMEF debe ser el identificador visual principal; Choluteca aporta diferenciación regional. No incorporar el dominio dentro del isotipo. No modificar el nombre legal sin aprobación. La comunicación debe priorizar claridad médica, empatía y confianza, sin prometer resultados clínicos.
+UMEFCH es el identificador visual principal; el lockup conserva Choluteca como denominación geográfica. No incorporar el dominio dentro del isotipo. No modificar el nombre legal sin aprobación. La comunicación debe priorizar claridad médica, empatía y confianza, sin prometer resultados clínicos.
 
 ## 2. Logo
 
@@ -27,7 +27,7 @@ UMEF debe ser el identificador visual principal; Choluteca aporta diferenciació
 - Isotipo: silueta materno-fetal suministrada. Mantener sus curvas, proporciones y orientación. No redibujarlo mediante CSS ni IA.
 - Archivo maestro: `assets/logo.svg` (vectorización previa de una captura; validar contra arte original antes de producción impresa).
 - Referencia raster: `assets/logo.png`.
-- Lockup horizontal: símbolo a la izquierda, UMEF en DM Sans 700, debajo «Unidad de Medicina Materno Fetal» y una línea discreta «Choluteca».
+- Lockup horizontal: símbolo a la izquierda, UMEFCH en DM Sans 700, debajo «Unidad de Medicina Materno Fetal» y una línea discreta «Choluteca».
 - Lockup vertical: símbolo centrado arriba, nombre debajo. Para papelería y señalización.
 - Isotipo solo: favicon, avatar, sello. En tamaños pequeños conservar espacio suficiente; probar legibilidad real a 16 y 32 px.
 - Versiones: azul original sobre blanco/marfil; blanco sobre azul profundo; monocromático negro para impresión cuando sea necesario.

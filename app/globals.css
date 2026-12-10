@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './demo-site/demo.css';
 
 :root {
   --font-heading: 'Newsreader Variable', Georgia, serif;
