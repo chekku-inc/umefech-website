@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 const stages = [
-  { id:'caso-referencia', nav:'Referencia', title:'La pregunta con la que llega Ana', text:'En este caso ficticio, su obstetra solicita una evaluación de anatomía fetal. Ana trae la referencia y sus estudios anteriores para que el equipo entienda el motivo de la visita.' },
+  { id:'caso-referencia', nav:'Referencia', title:'El motivo de la referencia', text:'Si tu obstetra solicita una evaluación de anatomía fetal, lleva la referencia y los estudios previos que tengas para explicar el motivo de tu visita.' },
   { id:'caso-estudio', nav:'Ultrasonido', title:'La evaluación en pantalla', text:'Durante el estudio, el equipo obtiene distintas vistas y registra lo que puede observar. En la vida real, el profesional explica el alcance del examen y, si falta una vista, qué pasos conviene seguir.' },
-  { id:'caso-informe', nav:'Informe', title:'Un informe para su equipo tratante', text:'Ana lleva el informe a su obstetra, quien lo revisa junto con el resto de su expediente. La historia termina ahí: la ilustración no muestra resultados ni plantea un diagnóstico.' },
+  { id:'caso-informe', nav:'Informe', title:'Un informe para su equipo tratante', text:'Conversa con tu obstetra sobre cómo revisar el informe junto con tus otros estudios. El recorrido es ilustrativo y no muestra resultados clínicos.' },
 ] as const;
 
 export function FetalStory() {
@@ -79,7 +79,7 @@ export function FetalStory() {
               <path d="M274 149h50m-50 18h40" stroke="#446582" strokeWidth="4" strokeLinecap="round"/>
             </g>
           </svg>
-          <span className="clinic-story-caption">Ilustración · caso ficticio</span>
+          <span className="clinic-story-caption">Ilustración del recorrido</span>
         </div>
         <nav className="clinic-story-nav" aria-label="Etapas del caso">
           {stages.map(({id,nav}, index) => <a href={`#${id}`} key={id} aria-current={index === active ? 'step' : undefined}

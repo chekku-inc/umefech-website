@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
 
-const siteUrl = new URL(process.env.UMEFCH_SITE_URL || 'https://f1lander.github.io/umef-choluteca/');
+const siteUrl = new URL(process.env.UMEFCH_SITE_URL || 'https://umefch.sidedoktor.com/');
 export const siteOrigin = new URL(siteUrl.origin);
 const publishedPath = siteUrl.pathname.replace(/\/+$/,'');
 const shareTitle = 'UMEFCH | Unidad de Medicina Materno Fetal';
-const shareDescription = 'Unidad de Medicina Materno Fetal de Choluteca, Honduras. Conoce la propuesta de UMEFCH, su enfoque de atención y el sitio de la unidad.';
+const shareDescription = 'Unidad de Medicina Materno Fetal de Choluteca, Honduras. Conoce la unidad, su enfoque de atención y cómo preparar tu visita.';
 const sharedImage = [{
   url: new URL(`${publishedPath}/opengraph-image.png?v=umefch-1`, siteOrigin).href,
   width: 1200, height: 630,

@@ -1,2 +1,3 @@
 # Instrucciones del proyecto
-Leer BRAND.md antes de editar. La ruta / es la propuesta comercial publicada con autorización. /demo-site/ y /demo-site/inmersivo/ son vistas previas, no el sitio definitivo. Mantener los tokens, el isotipo original, Newsreader y DM Sans. No inventar servicios, contactos, testimonios, credenciales ni imágenes clínicas. Mantener los montos centralizados en lib/proposal.ts. Usar un canal seguro para expedientes; nunca subirlos a este repositorio. Revisar escritorio y móvil, impresión, typecheck y build antes de publicar.
+
+Leer BRAND.md antes de editar. La portada en `/` es el sitio institucional de UMEFCH. No volver a exponer la propuesta comercial. Mantener los tokens, el isotipo original, Newsreader y DM Sans. No inventar servicios, contactos, testimonios, credenciales ni imágenes clínicas. Usar un canal seguro para expedientes; nunca subirlos a este repositorio. Revisar escritorio y móvil, typecheck y build antes de publicar.
