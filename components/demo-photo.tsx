@@ -11,6 +11,6 @@ export function DemoPhoto({ name, className = '', priority = false, sizes = '(ma
     <div className="clinic-photo-plane">
       <Image src={`${base}/demo/${photo.file}`} alt={photo.alt} fill sizes={sizes} preload={priority} />
     </div>
-    <figcaption>Foto de referencia · Demo</figcaption>
+    <figcaption>Fotografía ilustrativa</figcaption>
   </figure>;
 }

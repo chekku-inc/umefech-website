@@ -1,4 +1,4 @@
-.clinic{--cream:#f6f3ed;--day:#fffefa;--night:#12304e;--quiet:#4a6071;background:var(--day);padding-bottom:calc(54px + env(safe-area-inset-bottom))}
+.clinic{--cream:#f6f3ed;--day:#fffefa;--night:#12304e;--quiet:#4a6071;background:var(--day);padding-bottom:env(safe-area-inset-bottom)}
 .clinic .wrap{max-width:1390px}
 .clinic-header{background:var(--day);border-bottom:1px solid var(--border)}
 .clinic-nav,.clinic-nav nav,.clinic-preview-inner,.clinic-preview nav{display:flex;justify-content:space-between;align-items:center;gap:.9rem 1.5rem}
