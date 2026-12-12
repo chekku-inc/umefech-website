@@ -1,0 +1,17 @@
+{
+  "schema": "m8.site/v0",
+  "site": "umefch",
+  "version": "0.1.0",
+  "web": {
+    "dir": "out",
+    "notFound": "/404.html"
+  },
+  "settings": [
+    { "id": "booking-url", "type": "url", "label": "Enlace de reservas (debe terminar en /online-booking)", "default": "" },
+    { "id": "whatsapp", "type": "phone", "label": "WhatsApp de la unidad", "default": "" },
+    { "id": "phone", "type": "phone", "label": "Teléfono de la unidad", "default": "" },
+    { "id": "contact-email", "type": "email", "label": "Correo de contacto", "default": "" },
+    { "id": "address", "type": "text", "label": "Dirección", "default": "", "maxLength": 200 },
+    { "id": "hours", "type": "text", "label": "Horario de atención", "default": "", "maxLength": 160 }
+  ]
+}

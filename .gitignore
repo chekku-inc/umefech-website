@@ -5,3 +5,6 @@ out/
 !.env.example
 *.tsbuildinfo
 next-env.d.ts
+/.m8/
+/dist/
+/m8.dev.json
