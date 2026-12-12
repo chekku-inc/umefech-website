@@ -8,14 +8,14 @@ La agenda y WhatsApp solo aparecen con datos oficiales: los ajustes del sitio en
 
 ## M8 Sites
 
-El sitio se empaqueta como sitio de repositorio de M8. `m8.site.json` declara el sitio `umefch` y los datos que la unidad edita en M8 sin publicar otra versión: enlace de reservas, WhatsApp, teléfono, correo, dirección y horario. Un dato vacío no se muestra. Los teléfonos deben ser de Honduras (8 dígitos, con o sin 504) y el enlace de reservas debe ser `https` y terminar en `/online-booking`.
+El sitio se empaqueta como sitio de repositorio de M8. `m8.site.json` declara el sitio `umefech` y los datos que la unidad edita en M8 sin publicar otra versión: enlace de reservas, WhatsApp, teléfono, correo, dirección y horario. Un dato vacío no se muestra. Los teléfonos deben ser de Honduras (8 dígitos, con o sin 504) y el enlace de reservas debe ser `https` y terminar en `/online-booking`.
 
 `.github/workflows/m8.yml` compila y valida el ZIP en cada pull request. Cada push a `main` además lo publica y lo activa en M8. Requiere el ambiente `production` de GitHub con:
 
 | Nombre | Tipo | Valor |
 | --- | --- | --- |
 | `M8_SITE_TOKEN` | Secreto | Token de publicación del sitio con `upload` y `activate` |
-| `M8_SITE_URL` | Variable | Dirección pública del sitio en M8, para revisarlo después de activar |
+| `M8_SITE_URL` | Variable | Opcional. Dirección pública del sitio en M8; si está, el CI revisa el sitio después de activar |
 | `M8_URL` | Variable | Opcional. Por defecto `https://app.m8systems.biz` |
 
-GitHub Pages sigue publicando `umefch.sidedoktor.com` hasta que el dominio se mueva a M8.
+El sitio en M8 usa `https://umefech.com` (valor de `M8_SITE_URL`). GitHub Pages sigue publicando `umefch.sidedoktor.com`.

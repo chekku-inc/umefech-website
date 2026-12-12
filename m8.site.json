@@ -1,6 +1,6 @@
 {
   "schema": "m8.site/v0",
-  "site": "umefch",
+  "site": "umefech",
   "version": "0.1.0",
   "web": {
     "dir": "out",
