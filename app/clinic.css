@@ -209,6 +209,9 @@
 .clinic-booking-link{display:flex;align-items:center;justify-content:space-between;gap:1.3rem;flex-wrap:wrap}
 .clinic-booking-link .button{background:#fffefa;color:#12304e}
 .clinic-booking-link .button:hover{background:#dce9f2}
+.clinic-contact{display:grid;gap:.9rem;margin:1.8rem 0 0}
+.clinic-contact dt{color:#a5ded5;font-size:.82rem;font-weight:650}
+.clinic-contact dd{margin:0;max-width:44ch;overflow-wrap:anywhere}
 /* Give the words time to fill while the line remains in view. */
 .clinic-statement[data-fill-active]{min-height:126svh;padding-block:0}
 .clinic-statement[data-fill-active] .clinic-statement-stage{position:sticky;top:0;min-height:77svh;display:flex;align-items:center;padding-block:clamp(42px,7vw,90px)}

@@ -1,15 +1,21 @@
-// The static demo links only to a deliberately configured public clinic page.
+// The site links only to a deliberately configured public clinic page.
 // No shared generic tenant, invitation token or booking flow is used here.
-function configuredBookingLink() {
-  const raw = process.env.UMEFCH_BOOKING_URL?.trim();
+export function validBookingLink(value?: string | null) {
+  const raw = value?.trim();
   if (!raw) return null;
   try {
-    const value = new URL(raw);
-    if (value.protocol !== 'https:' || value.username || value.password || value.search || value.hash ||
-      !/\/online-booking\/?$/.test(value.pathname)) return null;
-    return value.href;
+    const url = new URL(raw);
+    if (url.protocol !== 'https:' || url.username || url.password || url.search || url.hash ||
+      !/\/online-booking\/?$/.test(url.pathname)) return null;
+    return url.href;
   } catch {
     return null;
   }
 }
-export const bookingLink = configuredBookingLink();
+
+/** Honduran numbers only, with or without the 504 country code. */
+export function hondurasNumber(value?: string | null) {
+  const digits = (value ?? '').replace(/\D/g, '');
+  if (/^\d{8}$/.test(digits)) return `504${digits}`;
+  return /^504\d{8}$/.test(digits) ? digits : null;
+}

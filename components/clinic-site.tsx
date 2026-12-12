@@ -1,4 +1,4 @@
-import { bookingLink } from '@/lib/clinic-booking';
+import { ContactButton, ContactDetails } from './clinic-contact';
 import { Brand } from './brand';
 import { DemoPhoto } from './demo-photo';
 import { FetalStory } from './fetal-story';
@@ -12,10 +12,7 @@ const visit = [
 ] as const;
 
 export function ClinicSite() {
-  const whatsapp = process.env.NEXT_PUBLIC_UMEFCH_WHATSAPP || '';
-  const whatsappLink = /^504\d{8}$/.test(whatsapp) ? `https://wa.me/${whatsapp}` : null;
-  const contactLink = bookingLink ?? whatsappLink;
-  const contactLabel = bookingLink ? 'Agendar en línea' : 'Consultar por WhatsApp';
+  const contact = { bookingUrl: process.env.UMEFCH_BOOKING_URL, whatsapp: process.env.NEXT_PUBLIC_UMEFCH_WHATSAPP };
   return <div className="clinic clinic-editorial">
     <a className="skip" href="#um-content">Saltar al contenido</a>
     <header className="clinic-header">
@@ -25,7 +22,7 @@ export function ClinicSite() {
           <a href="#unidad">La unidad</a><a href="#recorrido">Recorrido</a><a href="#visita">Tu visita</a>
           <a href="#equipo">Especialista</a>
         </nav>
-        {contactLink && <a className="button clinic-nav-appointment" href={contactLink}>{contactLabel}</a>}
+        <ContactButton defaults={contact} className="clinic-nav-appointment" arrow={false} />
       </div>
     </header>
     <main id="um-content">
@@ -35,7 +32,7 @@ export function ClinicSite() {
             <h1>Cada embarazo,<br/><em>una historia<br/> que cuidar.</em></h1>
             <p>Medicina materno fetal en Choluteca. Un espacio para conversar sobre tu embarazo, revisar tus estudios y entender los siguientes pasos.</p>
             <a className="clinic-hero-doctor" href="#equipo"><strong>Dr. Pablo Martínez</strong><span>Especialista en medicina fetal</span></a>
-            <a className="button" href={contactLink ?? "#visita"}>{contactLink ? contactLabel : "Prepara tu visita"} <span aria-hidden="true">{contactLink ? "↗" : "↓"}</span></a>
+            <ContactButton defaults={contact} fallback={{ href: '#visita', label: 'Prepara tu visita' }} />
           </div>
           <DemoPhoto name="consult" className="clinic-hero-photo clinic-parallax" priority
             sizes="(max-width: 720px) 100vw, 55vw" />
@@ -76,8 +73,9 @@ export function ClinicSite() {
 
       <section className="clinic-booking" id="ubicacion">
         <div className="wrap clinic-section clinic-booking-link">
-          <div><h2>Choluteca, Honduras</h2><p>Unidad de Medicina Materno Fetal</p></div>
-          {contactLink && <a className="button" href={contactLink}>{contactLabel} <span aria-hidden="true">↗</span></a>}
+          <div><h2>Choluteca, Honduras</h2><p>Unidad de Medicina Materno Fetal</p>
+            <ContactDetails defaults={contact} /></div>
+          <ContactButton defaults={contact} />
         </div>
       </section>
     </main>

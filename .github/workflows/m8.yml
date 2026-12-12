@@ -1,0 +1,94 @@
+name: Build and publish to M8
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      activate:
+        description: Activate the release after uploading it
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      PAGES_BASE_PATH: ""
+      NEXT_TELEMETRY_DISABLED: "1"
+      UMEFCH_BOOKING_URL: ${{ vars.UMEFCH_BOOKING_URL }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Package and validate the static export
+        run: |
+          mkdir -p .m8/release/out dist
+          cp m8.site.json .m8/release/
+          cp -R out/* .m8/release/out/
+          npm exec --yes --package=@m8systems/site-kit@0.2.0 -- m8 build .m8/release --skip-web
+          cp .m8/release/dist/*.zip dist/
+          npm exec --yes --package=@m8systems/site-kit@0.2.0 -- m8 validate dist/*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: umefch-m8-release
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: ${{ vars.M8_SITE_URL }}
+    concurrency:
+      group: m8-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: umefch-m8-release
+          path: dist
+      - name: Publish the validated ZIP
+        env:
+          M8_URL: ${{ vars.M8_URL || 'https://app.m8systems.biz' }}
+          M8_SITE_TOKEN: ${{ secrets.M8_SITE_TOKEN }}
+          M8_SITE_URL: ${{ vars.M8_SITE_URL }}
+          ACTIVATE: ${{ github.event_name == 'push' || inputs.activate }}
+        run: |
+          : "${M8_SITE_TOKEN:?Configure M8_SITE_TOKEN in the production environment}"
+          if [[ "$ACTIVATE" == "true" ]]; then
+            : "${M8_SITE_URL:?Configure M8_SITE_URL before activating a release}"
+            npm exec --yes --package=@m8systems/site-kit@0.2.0 -- m8 publish dist/*.zip --activate
+          else
+            npm exec --yes --package=@m8systems/site-kit@0.2.0 -- m8 publish dist/*.zip
+          fi
+      - name: Check the activated site
+        if: github.event_name == 'push' || inputs.activate
+        env:
+          M8_SITE_URL: ${{ vars.M8_SITE_URL }}
+        run: |
+          for path in / /brand/logo.svg /opengraph-image.png; do
+            status=$(curl --silent --show-error --location --max-time 20 \
+              --output /dev/null --write-out '%{http_code}' "${M8_SITE_URL%/}$path")
+            echo "$path -> $status"
+            test "$status" = 200
+          done
