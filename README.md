@@ -15,7 +15,7 @@ El sitio se empaqueta como sitio de repositorio de M8. `m8.site.json` declara el
 | Nombre | Tipo | Valor |
 | --- | --- | --- |
 | `M8_SITE_TOKEN` | Secreto | Token de publicación del sitio con `upload` y `activate` |
-| `M8_SITE_URL` | Variable | Dirección pública del sitio en M8, para revisarlo después de activar |
+| `M8_SITE_URL` | Variable | Opcional. Dirección pública del sitio en M8; si está, el CI revisa el sitio después de activar |
 | `M8_URL` | Variable | Opcional. Por defecto `https://app.m8systems.biz` |
 
 GitHub Pages sigue publicando `umefch.sidedoktor.com` hasta que el dominio se mueva a M8.

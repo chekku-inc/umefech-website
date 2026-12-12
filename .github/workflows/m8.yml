@@ -71,18 +71,16 @@ jobs:
         env:
           M8_URL: ${{ vars.M8_URL || 'https://app.m8systems.biz' }}
           M8_SITE_TOKEN: ${{ secrets.M8_SITE_TOKEN }}
-          M8_SITE_URL: ${{ vars.M8_SITE_URL }}
           ACTIVATE: ${{ github.event_name == 'push' || inputs.activate }}
         run: |
           : "${M8_SITE_TOKEN:?Configure M8_SITE_TOKEN in the production environment}"
           if [[ "$ACTIVATE" == "true" ]]; then
-            : "${M8_SITE_URL:?Configure M8_SITE_URL before activating a release}"
             npm exec --yes --package=@m8systems/site-kit@0.2.0 -- m8 publish dist/*.zip --activate
           else
             npm exec --yes --package=@m8systems/site-kit@0.2.0 -- m8 publish dist/*.zip
           fi
       - name: Check the activated site
-        if: github.event_name == 'push' || inputs.activate
+        if: vars.M8_SITE_URL != '' && (github.event_name == 'push' || inputs.activate)
         env:
           M8_SITE_URL: ${{ vars.M8_SITE_URL }}
         run: |
