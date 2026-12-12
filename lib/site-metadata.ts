@@ -1,22 +1,24 @@
 import type { Metadata } from 'next';
 
-const siteUrl = new URL(process.env.UMEFCH_SITE_URL || 'https://umefch.sidedoktor.com/');
-export const siteOrigin = new URL(siteUrl.origin);
-const publishedPath = siteUrl.pathname.replace(/\/+$/,'');
-const shareTitle = 'UMEFCH | Unidad de Medicina Materno Fetal';
-const shareDescription = 'Unidad de Medicina Materno Fetal de Choluteca, Honduras. Conoce la unidad, su enfoque de atención y cómo preparar tu visita.';
-const sharedImage = [{
-  url: new URL(`${publishedPath}/opengraph-image.png?v=umefch-1`, siteOrigin).href,
-  width: 1200, height: 630,
-  alt: 'UMEFCH: Unidad de Medicina Materno Fetal de Choluteca, Honduras.',
-}];
+const siteUrl = new URL(process.env.UMEFCH_SITE_URL || 'https://umefech.com/');
+const basePath = siteUrl.pathname.replace(/\/+$/, '');
+const url = new URL(`${basePath}/`, siteUrl.origin);
+const title = 'UMEFCH | Medicina materno fetal en Choluteca';
+const description = 'Conoce la Unidad de Medicina Materno Fetal de Choluteca, al Dr. Pablo Martínez y cómo preparar tu visita.';
+const image = {
+  url: new URL(`${basePath}/opengraph-image.png?v=umefech-2`, siteUrl.origin),
+  type: 'image/png',
+  width: 1200,
+  height: 630,
+  alt: 'UMEFCH. Medicina materno fetal con el Dr. Pablo Martínez en Choluteca, Honduras.',
+};
 
-export function pageSharing(title: string, description: string, route: string, type: 'website' | 'article' = 'website'): Metadata {
-  const url = new URL(`${publishedPath}${route}`, siteOrigin).href;
-  const social = type === 'article' ? {title,description} : {title:shareTitle,description:shareDescription};
-  return {
-    alternates: { canonical: url },
-    openGraph: { ...social, url, siteName: 'UMEFCH', locale: 'es_HN', type, images: sharedImage },
-    twitter: { card: 'summary_large_image', ...social, images: sharedImage },
-  };
-}
+export const clinicMetadata: Metadata = {
+  metadataBase: new URL(siteUrl.origin),
+  title,
+  description,
+  alternates: { canonical: url },
+  openGraph: { url, title, description, siteName: 'UMEFCH', locale: 'es_HN', type: 'website', images: [image] },
+  twitter: { card: 'summary_large_image', title, description, images: [image] },
+  robots: { index: false, follow: false },
+};

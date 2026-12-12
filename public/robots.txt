@@ -1,2 +1,3 @@
+# Permit link previews; the Next.js robots metadata continues to request no indexing.
 User-agent: *
-Disallow: /
+Allow: /

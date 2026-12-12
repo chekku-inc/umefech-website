@@ -40,13 +40,22 @@ ico.writeUInt16LE(1,10); ico.writeUInt16LE(32,12); ico.writeUInt32LE(small.lengt
 await save('app/favicon.ico',Buffer.concat([ico,small]));
 await save('app/apple-icon.png',await makeIcon(180));
 
-const panel = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 472"><rect width="340" height="472" fill="#E5F1F0"/><g fill="none" stroke="#75A7B6" stroke-opacity=".38"><ellipse cx="170" cy="236" rx="131" ry="173"/><ellipse cx="170" cy="236" rx="153" ry="199"/><path d="M170 24v424M16 236h308" stroke-dasharray="3 8"/></g><g transform="translate(97 73) scale(.32)">${colored('#0755A0')}</g></svg>`;
-const social = h('div',{style:{display:'flex',flexDirection:'row',alignItems:'center',justifyContent:'space-between',width:'100%',height:'100%',padding:'70px 78px',background:'#102D49',color:paper,fontFamily:'DM Sans'}},
-  h('div',{style:{display:'flex',flexDirection:'column',width:658}},
-    h('div',{style:{display:'flex',height:4,width:76,background:'#A5DED5',marginBottom:37}}),
-    h('div',{style:{fontSize:108,fontWeight:700,lineHeight:1,letterSpacing:-6}},'UMEFCH'),
-    h('div',{style:{display:'flex',flexDirection:'column',fontFamily:'Newsreader',fontSize:56,fontWeight:450,lineHeight:1.06,letterSpacing:-1.7,marginTop:24}},
-      h('div',null,'Unidad de Medicina'),h('div',{style:{fontStyle:'italic'}},'Materno Fetal')),
-    h('div',{style:{fontSize:24,fontWeight:700,letterSpacing:2.7,marginTop:44,color:'#AAD8D9'}},'CHOLUTECA · HONDURAS')),
-  h('img',{src:dataSvg(panel),width:340,height:472}));
+// Render a stable PNG for static hosting with Next.js ImageResponse.
+const emblem = dataSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 450">
+  <path d="M40 224C40 114 116 36 210 36s170 78 170 188-76 188-170 188S40 334 40 224Z" fill="none" stroke="#CBDCE7" stroke-width="1.5"/>
+  <path d="M65 224c0-92 65-159 145-159s145 67 145 159-65 159-145 159S65 316 65 224Z" fill="none" stroke="#CBDCE7" stroke-width="1"/>
+  <g transform="translate(122 51) scale(.335)">${colored('#0755A0')}</g>
+</svg>`);
+const social = h('div',{style:{display:'flex',width:'100%',height:'100%',background:'#F9F6F0',color:base,fontFamily:'DM Sans'}},
+  h('div',{style:{display:'flex',flexDirection:'column',width:720,padding:'67px 0 62px 74px'}},
+    h('div',{style:{display:'flex',alignItems:'center',fontSize:37,fontWeight:700,letterSpacing:-1.3}},'UMEFCH'),
+    h('div',{style:{display:'flex',width:72,height:3,background:'#86C7BE',marginTop:25}}),
+    h('div',{style:{display:'flex',flexDirection:'column',fontFamily:'Newsreader',fontSize:93,fontWeight:450,lineHeight:.94,letterSpacing:-4,marginTop:43}},
+      h('div',null,'Medicina'),
+      h('div',{style:{fontStyle:'italic',color:'#0755A0'}},'materno fetal')),
+    h('div',{style:{display:'flex',fontSize:32,fontWeight:700,marginTop:32}},'Dr. Pablo Martínez'),
+    h('div',{style:{display:'flex',fontSize:23,color:'#526477',marginTop:7}},'Choluteca, Honduras'),
+    h('div',{style:{display:'flex',fontSize:23,color:'#526477',marginTop:'auto'}},'umefech.com')),
+  h('div',{style:{display:'flex',width:480,height:'100%',background:'#E3ECF4',borderLeft:'1px solid #D5DFE8',alignItems:'center',justifyContent:'center'}},
+    h('img',{src:emblem,width:420,height:450})));
 await save('public/opengraph-image.png',await png(social,1200,630));
