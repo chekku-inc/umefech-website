@@ -229,3 +229,28 @@
   .clinic-statement[data-fill-active]{min-height:121svh}
   .clinic-statement[data-fill-active] .clinic-statement-stage{min-height:74svh}
 }
+
+.clinic-equipment{background:#edf2f5}
+#tecnologia,#galeria{scroll-margin-top:calc(6rem + env(safe-area-inset-top))}
+.clinic-equipment-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.6rem,6vw,5.8rem);align-items:center}
+.clinic-equipment-copy h2{max-width:13ch}
+.clinic-equipment-copy h3{margin-top:1.25rem;color:var(--night);font:700 clamp(1.2rem,2vw,1.55rem)/1.25 var(--font-body)}
+.clinic-equipment-copy p{max-width:39ch;margin-top:.7rem}
+.clinic-equipment-figure,.clinic-gallery-card{margin:0;min-width:0}
+.clinic-equipment-figure img{display:block;width:100%;height:auto;background:white}
+.clinic-equipment-figure figcaption{padding-top:.58rem;color:var(--quiet);font-size:.8rem}
+.clinic-gallery-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem 2rem;margin-bottom:clamp(1.35rem,3vw,2.5rem)}
+.clinic-gallery-heading p{max-width:33ch}
+.clinic-gallery-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.8rem,2vw,1.6rem)}
+.clinic-gallery-media{aspect-ratio:4/3;position:relative;display:grid;place-items:center;border:1px solid #d5dfe8;background:#f6f3ed;color:#526477}
+.clinic-gallery-ultrasound .clinic-gallery-media{background:#e3ecf4}
+.clinic-gallery-media img{object-fit:cover}
+.clinic-gallery-card figcaption{display:grid;gap:.1rem;padding-top:.58rem;color:var(--night)}
+.clinic-gallery-card figcaption span{font-size:.8rem;color:var(--quiet)}
+@media(max-width:770px){
+  .clinic-equipment-grid{grid-template-columns:minmax(0,1fr)}
+  .clinic-gallery-heading{display:grid}
+  .clinic-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.25rem}
+}
+
+.clinic-equipment-copy .clinic-link{align-items:center}

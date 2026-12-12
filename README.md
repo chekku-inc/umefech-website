@@ -19,3 +19,9 @@ El sitio se empaqueta como sitio de repositorio de M8. `m8.site.json` declara el
 | `M8_URL` | Variable | Opcional. Por defecto `https://app.m8systems.biz` |
 
 El sitio en M8 usa `https://umefech.com` (valor de `M8_SITE_URL`). GitHub Pages sigue publicando `umefch.sidedoktor.com`.
+
+## Imágenes del equipo y la clínica
+
+La imagen de referencia del Voluson Expert 22 es del [fabricante GE HealthCare](https://gehealthcare-ultrasound.com/en/voluson-family/voluson-expert-22/). No es una fotografía del consultorio.
+
+La galería en `components/clinic-gallery.tsx` tiene cuatro espacios. Para publicar fotos reales, agregar únicamente archivos autorizados en `public/clinic/` y configurar cada elemento con `photo: { src: '/clinic/archivo.webp', alt: '…' }`. Antes de subir ultrasonidos, quitar los metadatos y revisar que no haya datos de pacientes visibles dentro de la imagen. Los espacios sin foto se muestran como pendientes, no como imágenes del centro.

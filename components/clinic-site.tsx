@@ -3,6 +3,7 @@ import { Brand } from './brand';
 import { DemoPhoto } from './demo-photo';
 import { FetalStory } from './fetal-story';
 import { ClinicScroll } from './clinic-scroll';
+import { ClinicEquipmentAndGallery } from './clinic-gallery';
 import { photos, questions } from '@/lib/demo-clinic';
 
 const visit = [
@@ -64,6 +65,8 @@ export function ClinicSite() {
         </div>
       </section>
 
+      <ClinicEquipmentAndGallery />
+
       <section className="clinic-faq" id="preguntas">
         <div className="wrap clinic-section clinic-faq-grid">
           <h2>Preguntas frecuentes</h2>
@@ -81,7 +84,7 @@ export function ClinicSite() {
     </main>
     <footer className="clinic-footer wrap">
       <a href="#inicio" aria-label="Volver al inicio"><Brand /></a>
-      <nav aria-label="Secciones de UMEFCH"><a href="#equipo">Equipo médico</a><a href="#preguntas">Preguntas frecuentes</a><a href="#ubicacion">Ubicación</a></nav>
+      <nav aria-label="Secciones de UMEFCH"><a href="#equipo">Equipo médico</a><a href="#tecnologia">Ultrasonido</a><a href="#galeria">Galería</a><a href="#preguntas">Preguntas frecuentes</a><a href="#ubicacion">Ubicación</a></nav>
       <details className="clinic-credits"><summary>Créditos de las fotos de referencia</summary><ul>
         <li>MART PRODUCTION, Pexels: <a href={photos.consult.source}>Consulta</a> y <a href={photos.ultrasound.source}>Ultrasonido</a>. Las imágenes son ilustrativas y no muestran el consultorio ni su equipo.</li>
       </ul></details>
