@@ -22,6 +22,7 @@ jobs:
       PAGES_BASE_PATH: ""
       NEXT_TELEMETRY_DISABLED: "1"
       UMEFCH_BOOKING_URL: ${{ vars.UMEFCH_BOOKING_URL }}
+      UMEFCH_SITE_URL: https://umefech.com/
     steps:
       - uses: actions/checkout@v6
         with:
