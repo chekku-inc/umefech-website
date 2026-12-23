@@ -112,7 +112,8 @@ header.over:not(.solid){color:#fff}header.over:not(.solid) .btn{background:#fff;
 /* blog, booking, map, footer, phone dock */
 .blog{background:#fff}.blog .hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:clamp(28px,4vw,56px)}.blog .hd p{color:var(--muted)}
 .posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.6vw,40px)}
-.posts article{border-top:1px solid var(--border);padding-top:24px}.posts button{display:block;width:100%;background:none;border:0;padding:0;text-align:left}
+.posts article{border-top:1px solid var(--border);padding-top:24px}.posts article:has(img){border-top:0;padding-top:0}.posts img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:var(--radius-image);margin-bottom:18px}.read .made{margin-top:8px;font-size:.86rem;color:var(--muted)}
+.posts button{display:block;width:100%;background:none;border:0;padding:0;text-align:left}
 .posts h3{font-family:var(--font-heading);font-weight:400;font-size:clamp(1.5rem,1.2rem + .8vw,2rem);letter-spacing:-.02em;line-height:1.12;text-wrap:balance}.posts button:hover h3{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}.posts article p{margin-top:8px;color:var(--muted)}
 dialog.read[open]{display:block;padding:0;overflow:auto;overscroll-behavior:contain;background:var(--canvas);color:var(--ink)}
 .read .sheet{width:min(100%,760px);margin:auto;padding:20px var(--page-gutter) 90px}.read .ctl{position:sticky;top:16px;float:right;background:var(--canvas);z-index:1}.read h2{clear:both;padding-top:28px;font-size:clamp(2.3rem,1.6rem + 2.6vw,3.8rem)}

@@ -37,5 +37,6 @@ export const lessonTags = [
   ['Lente acústica', 'l', -28, 8, -38],
 ] as const;
 
-export type Post = { title: string; lead: string; image: string; alt: string; body: Block[] };
+/** `cover` is an AI-made illustration in public/clinic/, shown with a note that says so. Without it, the article shows `image`. */
+export type Post = { title: string; lead: string; image: string; alt: string; cover?: { file: string; alt: string }; body: Block[] };
 export type Block = { h: string } | { p: ReactNode } | { list: string[] };

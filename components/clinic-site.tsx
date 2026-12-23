@@ -116,7 +116,7 @@ export function ClinicSite() {
           <div className="hd"><h2>Para leer con calma</h2><p>Información general, contada en palabras sencillas.</p></div>
           <div className="posts">
             {posts.map((post, i) => <article key={post.title}>
-              <button data-post={i} aria-haspopup="dialog"><h3>{post.title}</h3></button>
+              <button data-post={i} aria-haspopup="dialog">{post.cover && <img src={asset(post.cover.file)} alt={post.cover.alt} width={1536} height={1024} loading="lazy" />}<h3>{post.title}</h3></button>
               <p>{post.lead}</p>
             </article>)}
           </div>
@@ -124,7 +124,8 @@ export function ClinicSite() {
         {posts.map((post, i) => <dialog key={post.title} className="read" id={`post${i}`} aria-labelledby={`pt${i}`}><div className="sheet">
           <button className="ctl" data-close>Cerrar</button>
           <h2 id={`pt${i}`}>{post.title}</h2><p className="lead">{post.lead}</p>
-          <img src={asset(post.image)} alt={post.alt} loading="lazy" />
+          <img src={asset(post.cover?.file ?? post.image)} alt={post.cover?.alt ?? post.alt} loading="lazy" />
+          {post.cover && <p className="made">Ilustración generada con inteligencia artificial.</p>}
           <div className="body">{post.body.map((block, n) => 'h' in block ? <h3 key={n}>{block.h}</h3>
             : 'list' in block ? <ul key={n}>{block.list.map(item => <li key={item}>{item}</li>)}</ul> : <p key={n}>{block.p}</p>)}</div>
           <p className="warn">Este artículo es informativo y no sustituye una consulta médica.</p>
