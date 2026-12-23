@@ -20,7 +20,7 @@ const SHOTS = [
   { az: .52, el: .3, d: 560, z: 80, x: 0, w: .98, fan: 1, baby: 1, cut: 1, ghost: .3, probe: 0, sx: .3, mx: .16, my: .2, lift: 0 },
   { az: .42, el: .5, d: 470, z: 44, x: 2, w: 1.05, fan: 1, baby: 1, cut: 1, ghost: .12, probe: 0, sx: 0, mx: 0, my: .08, lift: 0 },
 ];
-const BUILT = { ...SHOTS[3], d: 330, z: 16, el: .72, lift: 260, fan: 0, cut: 0, ghost: 0 };
+const BUILT = { ...SHOTS[3], d: 296, x: -6, z: 14, el: .72, lift: 260, fan: 0, cut: 0, ghost: 0 };
 const PULSE_END = 300, PULSE_REST = 45; // travel of one pulse and the quiet gap before the next one
 const FOV = .5;
 
@@ -224,7 +224,7 @@ export function startLesson({ still, morph, pinned }: Motion, modelUrl: string, 
     if (i !== step) enter(i);
     tabs.forEach((t, n) => t.style.setProperty('--f', clamp(x - n).toFixed(3)));
     if (i === 0) setAndShow('open', still.matches ? 1 : clamp((f - .08) / .5));
-    if (i === 2) { setAndShow('slide', 24 * Math.sin(clamp(f / .58) * Math.PI * 2)); setAndShow('turn', ease(clamp((f - .62) / .3))); }
+    if (i === 2) { setAndShow('slide', 13 * Math.sin(clamp(f / .58) * Math.PI * 2)); setAndShow('turn', ease(clamp((f - .62) / .3))); }
     if (i === 3) setAndShow('build', still.matches ? 1 : clamp((f - .04) / .58));
   });
   const REST = [.75, .4, .16, .8]; // where a tab leaves each step

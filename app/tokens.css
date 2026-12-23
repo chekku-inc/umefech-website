@@ -30,7 +30,7 @@
   --prose-max: 720px;
   --radius-control: 4px;
   --radius-panel: 6px;
-  --radius-image: 0px;
+  --radius-image: clamp(16px, 1.8vw, 28px);
   --motion-fast: 150ms;
   --motion-normal: 250ms;
   --motion-ease: ease-out;

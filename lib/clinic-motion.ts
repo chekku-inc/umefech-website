@@ -174,50 +174,28 @@ export function startMotion(signal: AbortSignal): Motion {
     sayWords.forEach((w, i) => w.style.setProperty('--f', still.matches ? '1' : clamp(p * sayWords.length - i).toFixed(2)));
   });
 
-  // Visit: the next photo rises over the previous one, which steps back.
-  const names = ['Antes', 'En consulta', 'Al salir'], stepWord = one('#step'), texts = all('.visit .txt div'), deck = all('.deck img');
+  // Visit: the title and text change while the photo slowly comes closer.
+  const names = ['Antes', 'En consulta', 'Al salir'], stepWord = one('#step'), texts = all('.visit .txt div'), photo = one('.deck img');
   pinned(one('.visit'), p => {
     const raw = p * 2.3 - .15, base = Math.floor(clamp(raw, 0, 1.999)), pos = base + ease(clamp((clamp(raw, 0, 2) - base - .3) / .5));
     const i = Math.round(pos);
     morph(stepWord, names[i]); texts.forEach((t, n) => t.classList.toggle('on', n === i));
-    deck.forEach((img, n) => {
-      const d = pos - n, up = clamp(-d);
-      img.style.clipPath = `inset(${(up * 100).toFixed(2)}% 0 0 0)`;
-      img.style.transform = still.matches ? '' : `scale(${(1 + clamp(d) * .12 + up * .12).toFixed(4)})`;
-    });
+    photo.style.transform = still.matches ? '' : `scale(${(1.02 + p * .14).toFixed(4)})`;
   });
 
   // Ultrasound studies
   const mode = one('#mode'), studies = all('.us img');
   pinned(one('.pinbox'), p => {
-    const x = p * 3;
+    const x = p * studies.length;
     morph(mode, x < 1 ? 'En 2D' : 'En 3D');
     studies.forEach((img, n) => {
-      const a = n ? clamp((x - n) / .22) : 1, b = n < 2 ? clamp((n + 1 - x) / .22) : 1;
+      const a = n ? clamp((x - n) / .22) : 1, b = n < studies.length - 1 ? clamp((n + 1 - x) / .22) : 1;
       img.style.opacity = Math.min(a, b).toFixed(3);
       img.style.transform = still.matches ? '' : `scale(${(.9 + clamp((x - n + .1) / 1.2) * .16).toFixed(4)})`;
     });
   });
 
   // Gallery
-  const rail = one('.rail'), items = all('li', rail).map(li => ({ li, img: one('img', li) }));
-  const slide = () => {
-    const w = rail.clientWidth;
-    items.forEach(({ li, img }) => {
-      const x = (li.offsetLeft - rail.scrollLeft + li.offsetWidth / 2 - w / 2) / w;
-      img.style.transform = still.matches ? '' : `translate3d(${clamp(x, -1, 1) * -8}%,0,0)`;
-    });
-  };
-  const move = (dir: number) => rail.scrollBy({ left: dir * rail.clientWidth * .6, behavior: still.matches ? 'auto' : 'smooth' });
-  rail.addEventListener('scroll', () => requestAnimationFrame(slide), passive);
-  addEventListener('resize', slide, { signal }); slide();
-  one('#g-prev').addEventListener('click', () => move(-1), { signal });
-  one('#g-next').addEventListener('click', () => move(1), { signal });
-  rail.addEventListener('keydown', e => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-    e.preventDefault(); move(e.key === 'ArrowRight' ? 1 : -1);
-  }, { signal });
-
   const box = one<HTMLDialogElement>('dialog.lb'), large = one<HTMLImageElement>('img', box), caption = one('p', box), shots = all('.shot');
   let shown = 0;
   const show = (i: number) => {

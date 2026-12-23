@@ -22,7 +22,7 @@ function useContact({ bookingUrl, whatsapp }: ContactDefaults) {
     try { saved = JSON.parse(json || '{}') ?? {}; } catch { /* Keep the build-time values. */ }
     const booking = validBookingLink(saved['booking-url']) ?? validBookingLink(bookingUrl);
     const chat = hondurasNumber(saved.whatsapp) ?? hondurasNumber(whatsapp);
-    const message = encodeURIComponent('Hola, quisiera información sobre una cita en UMEFCH.');
+    const message = encodeURIComponent('Hola, quisiera información sobre una cita en UMAFES.');
     return { saved, booking, chat: chat && `https://wa.me/${chat}?text=${message}` };
   }, [json, bookingUrl, whatsapp]);
 }

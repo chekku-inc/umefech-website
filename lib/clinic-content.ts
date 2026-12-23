@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 
 /** Public booking page of the unit. The M8 setting and UMEFCH_BOOKING_URL take precedence. */
-export const DEFAULT_BOOKING_URL = 'https://panel.umefech.com/online-booking';
+export const DEFAULT_BOOKING_URL = 'https://panel.umafes.com/online-booking';
 export const MAP_URL = 'https://www.google.com/maps/search/?api=1&query=13.3106058%2C-87.1771567';
 
 export const asset = (file: string) => `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH || ''}/clinic/${file}`;
@@ -16,15 +16,6 @@ export const gallery = [
   ['recepcion.webp', 'Mostrador interior'],
   ['sala-ultrasonido.webp', 'Sala de ultrasonido'],
   ['bebe2.webp', 'El Dr. Martínez con un bebé'],
-  ['letrero.jpg', 'Recepción'],
-  ['consultorio.webp', 'Entrada a la sala de estudio'],
-  ['oficina.webp', 'Despacho de consulta'],
-  ['cama.webp', 'Área de evaluación'],
-  ['quirofano.webp', 'El Dr. Martínez en quirófano'],
-  ['equipo.webp', 'Equipo de ultrasonido'],
-  ['entrada.webp', 'Sala de espera'],
-  ['escritorio.webp', 'Estación de trabajo'],
-  ['recepcion-cedro.webp', 'Recepción y sala de espera'],
 ] as const;
 
 type Slider = readonly [part: 'open' | 'slide' | 'turn' | 'build', label: string, from: string, to: string, min: number, max: number];

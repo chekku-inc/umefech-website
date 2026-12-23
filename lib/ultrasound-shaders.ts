@@ -6,18 +6,21 @@
 export const BEAMS = 48, ARC = .541, R0 = 60, R1 = 180, TOP = 148; // fan: beams, half angle, radii and arc center height
 
 export const VS = `#version 300 es
-layout(location=0) in vec4 p; layout(location=1) in vec4 n; uniform mat4 V; uniform mat4 M; uniform float S; out vec3 w; out vec3 k; out vec3 l;
-void main(){ l=p.xyz*S; vec4 q=M*vec4(l,1.); w=q.xyz; k=mat3(M)*n.xyz; gl_Position=V*q; }`;
+layout(location=0) in vec4 p; layout(location=1) in vec4 n; uniform mat4 V; uniform mat4 M; uniform float S; out vec3 w; out vec3 k; out vec3 l; out float open_;
+void main(){ open_=n.w; l=p.xyz*S; vec4 q=M*vec4(l,1.); w=q.xyz; k=mat3(M)*n.xyz; gl_Position=V*q; }`;
 const FIELD = `uniform highp sampler3D F; const vec3 A=vec3(-78.,-36.,-28.), B=vec3(82.,36.,60.), D=vec3(80.,36.,44.);
 float sd(vec3 p){ vec3 u=(p-A)/(B-A); vec3 c=clamp(u,0.,1.); return (texture(F,(c*(D-1.)+.5)/D).r*255.-128.)/8.+length((u-c)*(B-A)); }`;
 export const FS = `#version 300 es
-precision highp float; precision highp sampler3D; in vec3 w; in vec3 k; in vec3 l; out vec4 o; uniform vec3 C, eye; uniform float a, glow, skin, gloss, ghost; uniform vec4 P; ${FIELD}
+precision highp float; precision highp sampler3D; in vec3 w; in vec3 k; in vec3 l; in float open_; out vec4 o; uniform vec3 C, eye; uniform float a, glow, skin, gloss, ghost; uniform vec4 P; ${FIELD}
 void main(){ if(P.w<900. && (dot(w,P.xyz)-P.w)*(ghost>.5&&skin>.5?-1.:1.)<0.) discard;
  vec3 n=normalize(k), e=normalize(eye-w); if(dot(n,e)<0.) n=-n; vec3 L=normalize(vec3(-.45,-.6,.75)), H=normalize(L+e);
  float f=pow(1.-max(dot(n,e),0.),2.5);
  if(ghost>.5){ o=vec4(mix(C,vec3(.72,.86,.95),.6)*(.35+f), a*(.1+.75*f)); o.rgb*=o.a; return; }
  float d=max(dot(n,L),0.), b=.5+.5*n.z; vec3 c=C*(d*.85+.22+.28*b)+gloss*pow(max(dot(n,H),0.),42.)*vec3(.8,.9,1.);
- if(skin>.5){ float ao=clamp(sd(w+n*6.)/6.,0.,1.); float wr=clamp(dot(n,L)*.6+.4,0.,1.); c=mix(vec3(.30,.12,.08),vec3(1.,.76,.57),wr*mix(.45,1.,ao))+vec3(.30,.17,.10)*f*ao; }
+ if(skin>.5){ // soft skin: wide wrap light, baked occlusion that turns warm, and a little light through thin parts
+  float ao=clamp(open_,0.,1.), wr=clamp(dot(n,L)*.55+.45,0.,1.), sky=.5+.5*n.z;
+  c=mix(vec3(.42,.16,.11),vec3(1.,.77,.62),clamp(wr*.85+sky*.15,0.,1.)*mix(.5,1.,ao)); c*=mix(vec3(.78,.6,.55),vec3(1.),ao);
+  c+=vec3(.34,.17,.11)*f*(.35+.65*ao)+.07*pow(max(dot(n,H),0.),18.)*ao; }
  o=vec4(c+f*.12*vec3(.5,.7,.9)*(1.-skin)+glow*vec3(.95,.55,.15),1.)*a; }`;
 export const FV = `#version 300 es
 layout(location=0) in vec2 g; uniform mat4 V; uniform vec4 T; uniform vec4 box; uniform float flat_; out vec3 w; out vec2 h;
@@ -36,10 +39,10 @@ void main(){ float r=h.y; vec2 q=vec2(h.x*150.,r*1.15); float sp=vn(q)*.6+vn(q*2
  c=mix(c,(.22+.09*sin(w.z*.3+vn(w.xy*.05)*6.))*sp+.07,smoothstep(-1.,1.,u)); c+=exp(-u*u/2.6)*.5*(.4+.6*sp);
  float in_=smoothstep(.5,-.8,d); c=mix(c,(.3+.12*vn(q*.16))*sp+.05,in_);
  c+=exp(-d*d/1.5)*(.25+.95*pow(face,1.4))*(.5+.6*sp);
- vec3 hp=(w-vec3(-46.8,0.,5.3))/vec3(21.5,21.5,26.); float hr=length(hp), sk=(hr-.9)*22.;
+ vec3 hd=w-vec3(-50.4,0.,9.6); vec3 hp=vec3(hd.x*.545+hd.z*.839,hd.y,hd.z*.545-hd.x*.839)/vec3(25.5,20.3,20.5); float hr=length(hp), sk=(hr-.9)*22.;
  if(w.x<-26.){ float m=smoothstep(-26.,-31.,w.x); c=mix(c,.08*sp+.03,in_*smoothstep(1.,-2.,sk)*m); c+=exp(-sk*sk/1.6)*(.35+.9*face)*.8*in_*m;
-  c+=exp(-w.y*w.y/.7)*.42*smoothstep(-2.,-5.,sk)*m*sp; vec2 v=vec2(abs(w.y)-7.,(w.z-6.)*.5); c+=exp(-dot(v,v)/7.)*.32*sp*smoothstep(-1.,-4.,sk)*m; }
- float yc=2.6-.0063*(w.x+2.)*(w.x+2.); vec2 sv=vec2(w.y*.55,w.z+yc+9.5); c+=exp(-dot(sv,sv)/2.4)*(.55+.45*sin(w.x*1.5))*step(-24.,w.x)*step(w.x,44.)*.95;
+  c+=exp(-w.y*w.y/.7)*.42*smoothstep(-2.,-5.,sk)*m*sp; vec2 v=vec2(abs(w.y)-7.,(w.z-9.6)*.5); c+=exp(-dot(v,v)/7.)*.32*sp*smoothstep(-1.,-4.,sk)*m; }
+ float yc=2.6-.0063*(w.x+2.)*(w.x+2.); vec2 sv=vec2(w.y*.55,w.z+yc+6.); c+=exp(-dot(sv,sv)/2.4)*(.55+.45*sin(w.x*1.5))*step(-24.,w.x)*step(w.x,38.)*.95;
  float bt=1.+.12*sin(now*14.6)*exp(-2.*fract(now*2.32)); float hh=length((w-vec3(-6.,2.,3.))*vec3(1.,1.1,1.))/(6.*bt); c=mix(c,.03,smoothstep(1.,.75,hh)*.9); c+=exp(-pow((hh-1.05)*5.,2.))*.3*sp;
  c*=mix(1.12,.74,(r-${R0}.)/${R1 - R0}.); c=clamp(c,0.,1.); c=pow(c,.85);
  vec3 col=c*vec3(.93,.98,1.04); float al=1.;

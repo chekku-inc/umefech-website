@@ -1,4 +1,4 @@
-# UMEF Choluteca — Brand sheet & design system
+# UMAFES Choluteca — Brand sheet & design system
 
 > v2.0 · Dirección editorial aprobada para desarrollo · 9 de diciembre de 2026
 > Fuente visual: logo entregado por el cliente y brand sheet conceptual. Referencias editoriales: [CEMER](https://cemerhn.com/) y [CEHMEFE](https://cehmefe.com/).
@@ -7,8 +7,8 @@
 
 | Campo | Definición |
 |---|---|
-| Marca corta | UMEFCH |
-| Marca regional | UMEFCH |
+| Marca corta | UMAFES |
+| Marca regional | UMAFES |
 | Nombre completo | Unidad de Medicina Materno Fetal Choluteca |
 | Dominio preferido | `umefcholuteca.com` (propuesto, disponibilidad pendiente) |
 | Alternativas | `umefhn.com`, `ummefe.com` (pendientes de aprobación) |
@@ -18,7 +18,7 @@
 | Promesa editorial | Cada embarazo, una historia que cuidar. |
 | Personalidad | Humana, precisa, serena, especializada |
 
-UMEFCH es el identificador visual principal; el lockup conserva Choluteca como denominación geográfica. No incorporar el dominio dentro del isotipo. No modificar el nombre legal sin aprobación. La comunicación debe priorizar claridad médica, empatía y confianza, sin prometer resultados clínicos.
+UMAFES es el identificador visual principal; el lockup conserva Choluteca como denominación geográfica. No incorporar el dominio dentro del isotipo. No modificar el nombre legal sin aprobación. La comunicación debe priorizar claridad médica, empatía y confianza, sin prometer resultados clínicos.
 
 ## 2. Logo
 
@@ -27,7 +27,7 @@ UMEFCH es el identificador visual principal; el lockup conserva Choluteca como d
 - Isotipo: silueta materno-fetal suministrada. Mantener sus curvas, proporciones y orientación. No redibujarlo mediante CSS ni IA.
 - Archivo maestro: `assets/logo.svg` (vectorización previa de una captura; validar contra arte original antes de producción impresa).
 - Referencia raster: `assets/logo.png`.
-- Lockup horizontal: símbolo a la izquierda, UMEFCH en DM Sans 700, debajo «Unidad de Medicina Materno Fetal» y una línea discreta «Choluteca».
+- Lockup horizontal: símbolo a la izquierda, UMAFES en DM Sans 700, debajo «Unidad de Medicina Materno Fetal» y una línea discreta «Choluteca».
 - Lockup vertical: símbolo centrado arriba, nombre debajo. Para papelería y señalización.
 - Isotipo solo: favicon, avatar, sello. En tamaños pequeños conservar espacio suficiente; probar legibilidad real a 16 y 32 px.
 - Versiones: azul original sobre blanco/marfil; blanco sobre azul profundo; monocromático negro para impresión cuando sea necesario.
@@ -78,7 +78,7 @@ Display: tracking -0.035em; H2: -0.025em; eyebrow: 0.08em, mayúsculas solo para
 - Márgenes laterales: 24 px móvil, 40 px tablet, 64 px desktop.
 - Escala de spacing: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128 px.
 - Separación entre secciones: 96–128 px desktop, 56–72 px móvil.
-- Radio: 4 px campos/botones, 0–6 px contenedores, 0 px imágenes por defecto. No redondear todo.
+- Radio: 4 px campos/botones, 0–6 px contenedores, fotografías con esquinas suaves de 16–28 px (`--radius-image`). Los ultrasonidos sobre negro y el mapa van sin borde.
 - Sombras: ninguna por defecto; sombra ligera únicamente para overlays o elementos flotantes.
 - Separadores de 1 px; composición editorial asimétrica con alineaciones consistentes.
 
@@ -86,7 +86,7 @@ Display: tracking -0.035em; H2: -0.025em; eyebrow: 0.08em, mayúsculas solo para
 
 Tomar de CEMER la organización narrativa por etapas, contenido médico concreto, imágenes de instalaciones/equipo y acceso directo a citas. CEHMEFE es referencia del sector y del enfoque deseado por el autor del sitio; no se pudo inspeccionar su diseño renderizado. No copiar sus contenidos, servicios ni fotografías.
 
-- Priorizar fotografías reales de UMEF: especialista, consultorio, equipos, ultrasonidos autorizados, fachada. Fotografías cálidas, luz natural, encuadres cuidados, edición coherente.
+- Priorizar fotografías reales de UMAFES: especialista, consultorio, equipos, ultrasonidos autorizados, fachada. Una foto por sección, y tres en la galería: dos de la clínica y una con un bebé. Fotografías cálidas, luz natural, encuadres cuidados, edición coherente.
 - No inventar rostros de médicos, testimonios, credenciales, instalaciones, cifras ni historias de éxito. No mostrar datos identificables en ultrasonidos o expedientes.
 - Si faltan imágenes: composición tipográfica y superficies neutras; no sustituir con fotografías que parezcan del centro.
 - El isotipo puede aparecer ampliado como recurso gráfico puntual, sin repetir ondas decorativas en cada sección.
@@ -102,7 +102,7 @@ Tomar de CEMER la organización narrativa por etapas, contenido médico concreto
 - [Saha Medical](https://dribbble.com/search/saha-medical): búsqueda de referencias de presentación institucional.
 - [Maternity Clinic — David Pache](https://dribbble.com/shots/10483872-Maternity-clinic): inspiración propuesta para lenguaje orgánico.
 
-Los enlaces de Dribbble proceden de la propuesta anterior y no se han verificado individualmente. Son puntos de partida, no diseños aprobados para copiar. No reutilizar imágenes ajenas ni asumir licencias. La dirección de UMEF se define por este documento.
+Los enlaces de Dribbble proceden de la propuesta anterior y no se han verificado individualmente. Son puntos de partida, no diseños aprobados para copiar. No reutilizar imágenes ajenas ni asumir licencias. La dirección de UMAFES se define por este documento.
 
 ### Composición editorial concreta
 
@@ -154,7 +154,7 @@ Navegación principal: Inicio · Servicios · Equipo médico · Contacto. CTA: A
 
 ### Home: secuencia de secciones
 
-1. **Header:** identidad UMEF Choluteca y navegación.
+1. **Header:** identidad UMAFES Choluteca y navegación.
 2. **Hero editorial:** texto a la izquierda, fotografía auténtica a la derecha; una acción principal y enlace secundario opcional. Sin estadísticas inventadas.
    - Eyebrow: «Medicina materno fetal · Choluteca».
    - H1: «Cada embarazo, una historia que cuidar.»
@@ -174,7 +174,7 @@ Integrar el portal de citas existente si la clínica lo tiene y autoriza; no asu
 
 ## 10. SEO y datos estructurados
 
-- Title propuesto: `UMEF Choluteca | Unidad de Medicina Materno Fetal`.
+- Title propuesto: `UMAFES Choluteca | Unidad de Medicina Materno Fetal`.
 - Description propuesta: `Unidad de Medicina Materno Fetal en Choluteca, Honduras. Conozca nuestra atención especializada y cómo agendar una consulta.`
 - Canonical y OG URL: dominio definitivo después de confirmación.
 - OG image: 1200×630, isotipo original y marca, fondo claro, sin teléfonos no confirmados.
@@ -195,7 +195,7 @@ Stack sugerido, no obligatorio: Next.js + TypeScript + CSS variables/Tailwind. S
 
 ## 12. Pendientes antes de publicar
 
-- [ ] Aprobación de UMEF Choluteca y disponibilidad/registro del dominio.
+- [ ] Aprobación de UMAFES Choluteca y disponibilidad/registro del dominio.
 - [ ] Confirmar arte maestro del logo y versiones finales.
 - [ ] Nombre(s), fotografías, credenciales y autorización del equipo.
 - [ ] Catálogo real de servicios y revisión médica de textos.

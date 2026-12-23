@@ -17,8 +17,8 @@ function Isotype({ className }: { className?: string }) {
 }
 
 function Brand() {
-  return <a className="brand" href="#inicio" aria-label="UMEFCH, inicio"><Isotype className="iso" />
-    <span><strong>UMEFCH</strong><small>Unidad de Medicina Materno Fetal</small></span></a>;
+  return <a className="brand" href="#inicio" aria-label="UMAFES, inicio"><Isotype className="iso" />
+    <span><strong>UMAFES</strong><small>Unidad de Medicina Materno Fetal</small></span></a>;
 }
 
 export function ClinicSite() {
@@ -58,7 +58,7 @@ export function ClinicSite() {
         <section className="film" id="video"><div className="stage">
           <h2><span>La unidad,</span> <span>por dentro</span></h2>
           <div className="fr">
-            <video id="film" src={asset('umefch-video.mp4')} poster={asset('equipo-humano.jpg')} playsInline preload="metadata" aria-label="Video de la unidad" />
+            <video id="film" src={asset('video-unidad.mp4')} poster={asset('equipo-humano.jpg')} playsInline preload="metadata" aria-label="Video de la unidad" />
             <button className="play" id="film-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.2v15.6L20 12z" /></svg><span>Ver el video</span></button>
           </div>
         </div></section>
@@ -68,7 +68,6 @@ export function ClinicSite() {
             <a href="#equipo">Conoce al Dr. Pablo Martínez</a></div>
           <div className="side">
             <figure><div data-depth style={depth(-.1)}><img src={asset('mama.webp')} alt="Una paciente embarazada junto al Dr. Pablo Martínez" /></div></figure>
-            <figure><div data-depth style={depth(.16)}><img src={asset('bebe.webp')} alt="El Dr. Pablo Martínez con un bebé en brazos" /></div></figure>
           </div>
         </div></section>
 
@@ -78,9 +77,7 @@ export function ClinicSite() {
             <div className="txt">{visit.map(([title, body], i) => <div key={title} className={i ? undefined : 'on'}><h3>{title}</h3><p>{body}</p></div>)}</div>
           </div>
           <div className="deck">
-            <img src={asset('sala-espera.webp')} alt="Recepción de la unidad con el isotipo iluminado" />
             <img src={asset('consulta.jpg')} alt="Consulta en el despacho del Dr. Pablo Martínez" />
-            <img src={asset('recepcion.webp')} alt="Mostrador interior de la unidad" />
           </div>
         </div></div></section>
 
@@ -95,18 +92,12 @@ export function ClinicSite() {
             </div>
             <div className="us">
               <img src={asset('us-2d-b.webp')} alt="Ultrasonido 2D de un feto de perfil" />
-              <img src={asset('us-3d-cuerpo.webp')} alt="Ultrasonido 3D de un feto de cuerpo completo" />
               <img src={asset('us-3d-rostro.webp')} alt="Ultrasonido 3D del rostro de un bebé" />
             </div>
           </div></div></div>
-          <div className="rooms">
-            <div className="win"><img src={asset('sala-ultrasonido.webp')} alt="Sala de ultrasonido de la unidad" /></div>
-            <div className="win"><img src={asset('equipo.webp')} alt="Consola de ultrasonido junto a la camilla" /></div>
-          </div>
         </section>
 
         <section className="team" id="equipo">
-          <div className="win wide"><img src={asset('equipo-humano.jpg')} alt="El equipo de la unidad frente al isotipo iluminado" /></div>
           <div className="wrap doc">
             <figure><div data-depth style={depth(-.06)}><img src={asset('doctor.webp')} alt="Dr. Pablo Martínez en la sala de ultrasonido" /></div></figure>
             <div><h2>Dr. Pablo Martínez</h2><p className="role">Especialista en medicina fetal</p>
@@ -115,18 +106,17 @@ export function ClinicSite() {
         </section>
 
         <section className="gal sec" id="galeria">
-          <div className="wrap hd"><h2>Conoce nuestra clínica</h2>
-            <div><button className="ctl" id="g-prev">Anterior</button><button className="ctl" id="g-next">Siguiente</button></div></div>
-          <ul className="rail" tabIndex={0} aria-label="Galería de fotos">
-            {gallery.map(([file, alt]) => <li key={file}><button className="shot" aria-label={`Ampliar: ${alt}`}><img src={asset(file)} alt={alt} loading="lazy" /></button><p>{alt}</p></li>)}
-          </ul>
+          <div className="wrap"><h2>Conoce nuestra clínica</h2>
+            <ul className="photos">
+              {gallery.map(([file, alt]) => <li key={file}><button className="shot" aria-label={`Ampliar: ${alt}`}><img src={asset(file)} alt={alt} loading="lazy" /></button><p>{alt}</p></li>)}
+            </ul></div>
         </section>
 
         <section className="blog sec" id="blog"><div className="wrap">
           <div className="hd"><h2>Para leer con calma</h2><p>Información general, contada en palabras sencillas.</p></div>
           <div className="posts">
             {posts.map((post, i) => <article key={post.title}>
-              <button data-post={i} aria-haspopup="dialog"><span className="ph"><img src={asset(post.image)} alt={post.alt} loading="lazy" /></span><h3>{post.title}</h3></button>
+              <button data-post={i} aria-haspopup="dialog"><h3>{post.title}</h3></button>
               <p>{post.lead}</p>
             </article>)}
           </div>
@@ -161,7 +151,7 @@ export function ClinicSite() {
             <span className="pl" style={{ left: '43.6%', top: '25%' }}>Unimall</span>
             <span className="pl" style={{ left: '59.5%', top: '20%' }}>Paiz</span>
             <span className="pl" style={{ left: '82%', top: '47.5%' }}>Barrio El Brasil</span>
-            <span className="pin"><b>UMEFCH</b>Hospital SEMESUR</span>
+            <span className="pin"><b>UMAFES</b>Hospital SEMESUR</span>
           </div></div>
           <div className="wrap"><div className="card"><h2>Cómo llegar</h2>
             <p>Hospital SEMESUR, barrio El Brasil, Choluteca, Honduras. Sobre el bulevar Mauricio Oliva, frente a Unimall.</p>
@@ -179,7 +169,7 @@ export function ClinicSite() {
               <li><WhatsAppLink defaults={contact}>WhatsApp</WhatsAppLink></li>
               <li><a href={MAP_URL} target="_blank" rel="noopener">Hospital SEMESUR, Choluteca</a></li></ul></div>
           </div>
-          <div className="legal"><p>La información de este sitio es educativa y no sustituye una consulta médica. En una emergencia, acude al hospital más cercano.</p><p>© 2026 UMEFCH</p></div>
+          <div className="legal"><p>La información de este sitio es educativa y no sustituye una consulta médica. En una emergencia, acude al hospital más cercano.</p><p>© 2026 UMAFES</p></div>
         </div></footer>
 
         <div className="dock" hidden>

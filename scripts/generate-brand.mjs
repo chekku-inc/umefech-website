@@ -10,7 +10,7 @@ const glyph = mark.match(/<g\b[\s\S]*<\/g>/)?.[0];
 if (!glyph) throw new Error('No se encontró el isotipo original');
 const colored = (fill) => glyph.replace('#0755a0', fill);
 const dataSvg = (svg) => 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
-const iconCanvas = (bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UMEFCH"><rect width="64" height="64" rx="13" fill="${bg}"/><g transform="translate(22 9) scale(.045)">${colored(paper)}</g></svg>`;
+const iconCanvas = (bg) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UMAFES"><rect width="64" height="64" rx="13" fill="${bg}"/><g transform="translate(22 9) scale(.045)">${colored(paper)}</g></svg>`;
 const mainIcon = iconCanvas(base);
 const logoWhite = mark.replace('#0755a0', paper);
 const logoFile = (name) => readFile(`scripts/brand-fonts/${name}.ttf`);
@@ -48,14 +48,13 @@ const emblem = dataSvg(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420
 </svg>`);
 const social = h('div',{style:{display:'flex',width:'100%',height:'100%',background:'#F9F6F0',color:base,fontFamily:'DM Sans'}},
   h('div',{style:{display:'flex',flexDirection:'column',width:720,padding:'67px 0 62px 74px'}},
-    h('div',{style:{display:'flex',alignItems:'center',fontSize:37,fontWeight:700,letterSpacing:-1.3}},'UMEFCH'),
+    h('div',{style:{display:'flex',alignItems:'center',fontSize:37,fontWeight:700,letterSpacing:-1.3}},'UMAFES'),
     h('div',{style:{display:'flex',width:72,height:3,background:'#86C7BE',marginTop:25}}),
     h('div',{style:{display:'flex',flexDirection:'column',fontFamily:'Newsreader',fontSize:93,fontWeight:450,lineHeight:.94,letterSpacing:-4,marginTop:43}},
       h('div',null,'Medicina'),
       h('div',{style:{fontStyle:'italic',color:'#0755A0'}},'materno fetal')),
     h('div',{style:{display:'flex',fontSize:32,fontWeight:700,marginTop:32}},'Dr. Pablo Martínez'),
-    h('div',{style:{display:'flex',fontSize:23,color:'#526477',marginTop:7}},'Choluteca, Honduras'),
-    h('div',{style:{display:'flex',fontSize:23,color:'#526477',marginTop:'auto'}},'umefech.com')),
+    h('div',{style:{display:'flex',fontSize:23,color:'#526477',marginTop:7}},'Choluteca, Honduras')),
   h('div',{style:{display:'flex',width:480,height:'100%',background:'#E3ECF4',borderLeft:'1px solid #D5DFE8',alignItems:'center',justifyContent:'center'}},
     h('img',{src:emblem,width:420,height:450})));
 await save('public/opengraph-image.png',await png(social,1200,630));

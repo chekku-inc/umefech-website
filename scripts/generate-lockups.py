@@ -33,16 +33,16 @@ def lockup(vertical, reverse):
     if vertical:
         width, height = (440, 332)
         image = f'<g transform="translate(186 26) scale(.147)">{mark}</g>'
-        copy = lettering("UMEFCH", bold, 54, 220, 228, foreground, True)
+        copy = lettering("UMAFES", bold, 54, 220, 228, foreground, True)
         copy += lettering("Unidad de Medicina Materno Fetal", regular, 20, 220, 260, foreground, True)
         copy += lettering("CHOLUTECA", bold, 14, 220, 291, region, True)
     else:
         width, height = (528, 174)
         image = f'<g transform="translate(27 20) scale(.133)">{mark}</g>'
-        copy = lettering("UMEFCH", bold, 54, 116, 76, foreground)
+        copy = lettering("UMAFES", bold, 54, 116, 76, foreground)
         copy += lettering("Unidad de Medicina Materno Fetal", regular, 21, 117, 108, foreground)
         copy += lettering("CHOLUTECA", bold, 14, 118, 134, region)
-    title = escape("UMEFCH · Unidad de Medicina Materno Fetal de Choluteca")
+    title = escape("UMAFES · Unidad de Medicina Materno Fetal de Choluteca")
     return f'<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="{title}" viewBox="0 0 {width} {height}">{image}{copy}</svg>'
 
 (root / "logotipo-horizontal.svg").write_text(lockup(False, False) + "\n")
