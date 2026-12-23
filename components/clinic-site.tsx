@@ -116,7 +116,7 @@ export function ClinicSite() {
           <div className="hd"><h2>Para leer con calma</h2><p>Información general, contada en palabras sencillas.</p></div>
           <div className="posts">
             {posts.map((post, i) => <article key={post.title}>
-              <button data-post={i} aria-haspopup="dialog">{post.cover && <img src={asset(post.cover.file)} alt={post.cover.alt} width={1536} height={1024} loading="lazy" />}<h3>{post.title}</h3></button>
+              <button data-post={i} aria-haspopup="dialog">{post.cover && <img src={asset(post.cover.file)} alt={post.cover.alt} width={1248} height={832} loading="lazy" />}<h3>{post.title}</h3></button>
               <p>{post.lead}</p>
             </article>)}
           </div>

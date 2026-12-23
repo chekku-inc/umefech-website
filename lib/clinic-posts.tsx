@@ -5,7 +5,7 @@ export const posts: Post[] = [
   {
     title: 'Cómo se forma una imagen de ultrasonido',
     lead: 'El ultrasonido no usa radiación. Usa sonido, y escuchar es la mitad del trabajo.',
-    image: 'us-2d-b.webp', alt: 'Ultrasonido 2D de un feto de perfil',
+    cover: { file: 'blog-imagen-ultrasonido.webp', alt: 'Ilustración en papel de un transductor que envía ondas de sonido a través de varias capas' }, image: 'us-2d-b.webp', alt: 'Ultrasonido 2D de un feto de perfil',
     body: [
       { p: 'Un ultrasonido funciona de forma parecida al eco. El transductor envía pulsos de sonido muy agudos, que las personas no podemos oír, y luego espera a que regresen.' },
       { h: 'Por qué unas zonas se ven blancas y otras negras' },
@@ -18,7 +18,7 @@ export const posts: Post[] = [
   {
     title: 'Qué llevar a tu primera visita',
     lead: 'Una lista corta para llegar con tranquilidad y aprovechar la consulta.',
-    image: 'sala-espera.webp', alt: 'Recepción de la unidad',
+    cover: { file: 'blog-primera-visita.webp', alt: 'Carpeta, cuaderno, calendario, vaso de agua y bolso de tela sobre una mesa' }, image: 'sala-espera.webp', alt: 'Recepción de la unidad',
     body: [
       { p: 'Preparar la visita no toma mucho tiempo y ayuda a que la conversación vaya a lo importante.' },
       { h: 'Lo que conviene reunir' },
@@ -31,7 +31,7 @@ export const posts: Post[] = [
   {
     title: '2D, 3D y 4D: en qué se diferencian',
     lead: 'No es que una sea mejor que otra. Cada una responde una pregunta distinta.',
-    image: 'us-3d-rostro.webp', alt: 'Ultrasonido 3D del rostro de un bebé',
+    cover: { file: 'blog-2d-3d-4d.webp', alt: 'El mismo caracol en tres versiones: plano, con volumen y con contornos que sugieren movimiento' }, image: 'us-3d-rostro.webp', alt: 'Ultrasonido 3D del rostro de un bebé',
     body: [
       { p: 'Las tres usan el mismo sonido y el mismo transductor. Lo que cambia es cómo el equipo arma la imagen.' },
       { h: '2D: un corte' },
