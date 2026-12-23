@@ -12,6 +12,40 @@ const one = <T extends HTMLElement>(selector: string, root: ParentNode = documen
 };
 const all = <T extends HTMLElement>(selector: string, root: ParentNode = document) => [...root.querySelectorAll<T>(selector)];
 
+/*
+ * Safari only plays a video when the server answers byte ranges, and M8 sends whole files. When a
+ * video cannot start from its address, it is downloaded and played from memory.
+ */
+const loading = new WeakMap<HTMLVideoElement, Promise<void>>();
+function fromMemory(video: HTMLVideoElement, signal: AbortSignal) {
+  let ready = loading.get(video);
+  if (!ready) {
+    ready = fetch(video.currentSrc || video.src, { signal }).then(async response => {
+      if (!response.ok) throw new Error(`Video answered ${response.status}`);
+      const url = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: 'video/mp4' }));
+      signal.addEventListener('abort', () => URL.revokeObjectURL(url));
+      video.src = url;
+    });
+    ready.catch(() => loading.delete(video));
+    loading.set(video, ready);
+  }
+  return ready;
+}
+/** Resolves once the video plays. A video that has no data after a few seconds counts as failed. */
+async function start(video: HTMLVideoElement, signal: AbortSignal, onDownload?: () => void) {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const stalled = new Promise<never>((_, reject) => { timer = setTimeout(() => { if (video.readyState === 0) reject(new Error('No data')); }, 6000); });
+  try {
+    // play() runs inside the click, which is what lets Safari keep the sound after the download.
+    await Promise.race([video.play(), stalled]);
+  } catch (error) {
+    if (signal.aborted || loading.has(video) || (!video.error && video.readyState > 0)) throw error;
+    onDownload?.();
+    await fromMemory(video, signal);
+    await video.play();
+  } finally { clearTimeout(timer); }
+}
+
 type Pinned = (progress: number, top: number, viewport: number) => void;
 export type Motion = {
   still: MediaQueryList;
@@ -88,7 +122,7 @@ export function startMotion(signal: AbortSignal): Motion {
   const words = ['cuidar.', 'escuchar.', 'acompañar.', 'entender.'];
   let covered = false, at = 0;
   bg.muted = true;
-  const playHero = () => { if (paused || covered) bg.pause(); else bg.play().catch(() => {}); };
+  const playHero = () => { if (paused || covered) bg.pause(); else start(bg, signal).then(() => { if (paused || covered) bg.pause(); }).catch(() => {}); };
   const syncHero = () => { hold.textContent = paused ? 'Reanudar' : 'Pausar'; playHero(); };
   hold.addEventListener('click', () => { paused = !paused; syncHero(); }, { signal });
   syncHero();
@@ -118,9 +152,11 @@ export function startMotion(signal: AbortSignal): Motion {
   });
   play.addEventListener('click', () => {
     film.muted = false; film.volume = 1;
-    film.play().then(() => {
-      filmBox.classList.add('playing'); film.controls = true; film.focus({ preventScroll: true });
-    }).catch(() => { film.controls = true; filmBox.classList.add('playing'); });
+    const label = one('span', play), text = 'Ver el video';
+    const reveal = () => { label.textContent = text; filmBox.classList.add('playing'); film.controls = true; };
+    start(film, signal, () => { label.textContent = 'Cargando…'; })
+      .then(() => { reveal(); film.focus({ preventScroll: true }); })
+      .catch(() => { if (film.error || film.readyState === 0) label.textContent = text; else reveal(); });
     // On wide screens, bring the frame to full size.
     const room = filmBox.offsetHeight - innerHeight;
     const target = filmBox.getBoundingClientRect().top + scrollY + room * (FULL + .04);
