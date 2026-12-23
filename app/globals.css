@@ -1,35 +1,33 @@
 @import './tokens.css';
-@import './clinic.css';
 
 :root {
+  color-scheme: light;
   --font-heading: 'Newsreader Variable', Georgia, serif;
   --font-body: 'DM Sans Variable', system-ui, sans-serif;
   --font-wordmark: var(--font-body);
 }
 
-* { box-sizing: border-box; }
-body { margin: 0; background: #fffefa; color: var(--ink); font: 16px/1.6 var(--font-body); }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .21em; }
-a:hover { text-decoration-thickness: 2px; }
-button { font: inherit; cursor: pointer; }
-:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-h1, h2, h3, p { margin: 0; }
-h1, h2 { font: 450 clamp(2.2rem, 4vw, 3.65rem)/1.05 var(--font-heading); letter-spacing: -.028em; }
-h1 { font-size: clamp(3rem, 6.5vw, 6.4rem); letter-spacing: -.045em; }
-h3 { font-weight: 680; font-size: 1.12rem; line-height: 1.25; }
-p { max-width: 61ch; }
-p+p { margin-top: .8rem; }
-em { font-weight: inherit; }
-[id] { scroll-margin-top: 24px; }
-.wrap { max-width: 1280px; margin-inline: auto; padding-inline: clamp(20px, 5vw, 68px); }
-.skip { position: fixed; left: 12px; top: 12px; z-index: 10; transform: translateY(-200%); padding: .6rem 1rem; background: white; color: #12304e; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; background: var(--canvas); color: var(--ink); font: 400 17px/1.6 var(--font-body); overflow-x: clip; }
+h1, h2, h3, p, figure, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+p { text-wrap: pretty; }
+h1, h2, .big { font-family: var(--font-heading); font-weight: 400; letter-spacing: -.03em; line-height: 1.02; text-wrap: balance; }
+h2 { font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4.6rem); }
+h3 { font-size: clamp(1.3rem, 1.1rem + .6vw, 1.6rem); font-weight: 500; line-height: 1.25; }
+img, video { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .22em; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wrap { width: min(100%, 1408px); margin-inline: auto; padding-inline: var(--page-gutter); }
+.sec { padding-block: clamp(80px, 11vw, 168px); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 30; padding: .6rem 1rem; background: #fff; color: var(--brand-primary); transform: translateY(-200%); }
 .skip:focus { transform: none; }
-.button { display: inline-flex; width: fit-content; gap: .85rem; align-items: center; background: var(--brand-primary); color: white; border: 1px solid transparent; padding: .64rem 1rem; text-decoration: none; font-weight: 650; font-size: .91rem; }
-.button:hover { background: var(--brand-hover); }
-.button.outline { background: transparent; color: inherit; border-color: var(--border); }
-.button.outline:hover { background: var(--mist); }
-.brand { display: flex; align-items: center; gap: .58rem; color: inherit; }
-.brand img { height: 48px; width: auto; }
-.brand strong { display: block; font: 730 1.48rem/.95 var(--font-wordmark); }
-.brand span, .brand small { display: block; font-size: .64rem; line-height: 1.15; }
-.brand small { margin-top: .28rem; letter-spacing: .1em; font-size: .52rem; font-weight: 720; }
+.btn { display: inline-flex; align-items: center; gap: .7rem; min-height: 48px; padding: 0 22px; border: 0; border-radius: var(--radius-control); background: var(--brand-primary); color: #fff; font-size: 1rem; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s; }
+.btn:hover { background: var(--brand-hover); }
+.btn.inv { background: #fff; color: var(--brand-primary); }
+.btn.inv:hover { background: var(--mist); }
+.ctl { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-width: 44px; min-height: 44px; padding: 0 14px; border: 1px solid currentColor; border-radius: var(--radius-control); background: transparent; font-size: .92rem; font-weight: 500; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

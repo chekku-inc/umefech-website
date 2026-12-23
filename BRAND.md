@@ -132,7 +132,12 @@ Estados: default, hover, focus-visible (outline 2 px con offset 3 px), active, d
 
 ## 8. Motion
 
-Transiciones de 150–250 ms, ease-out. Entrada editorial discreta (opacidad + desplazamiento máximo 12 px) solo cuando aporte valor. Sin scroll-jacking, parallax obligatorio ni animación que oculte contenido. Respetar `prefers-reduced-motion`. No usar carrusel automático en el hero.
+Dirección aprobada el 23 de diciembre de 2026 para la portada: video de fondo en el hero (sin sonido, con botón de pausa), profundidad al desplazarse, secciones fijas que avanzan con el scroll y títulos que se transforman letra a letra. El desplazamiento siempre lo controla la persona: no se intercepta ni se fuerza.
+
+- El video de la unidad nunca empieza solo. Tiene un botón de reproducción visible y suena desde que la persona lo pulsa.
+- La lección de ultrasonido avanza con el scroll. Los controles y el arrastre son opcionales.
+- Controles y enlaces: transiciones de 150–250 ms, ease-out.
+- Con `prefers-reduced-motion` se quitan el video en movimiento, la profundidad y las transformaciones; el contenido queda completo.
 
 ## 9. Arquitectura del sitio
 

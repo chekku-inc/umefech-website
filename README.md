@@ -4,7 +4,7 @@ La portada institucional está en `/`. Los enlaces anteriores de demostración l
 
 `npm ci`, `npm run typecheck` y `npm run build` generan el sitio estático en `out/`. GitHub Pages sigue la configuración en `.github/workflows/pages.yml`.
 
-La agenda y WhatsApp solo aparecen con datos oficiales: los ajustes del sitio en M8 o, si están vacíos, `UMEFCH_BOOKING_URL` y `NEXT_PUBLIC_UMEFCH_WHATSAPP` al compilar. El sitio no recoge datos de pacientes. No publicar mapas, testimonios, artículos médicos ni detalles de servicios sin confirmación de la unidad. Las fotos ilustrativas se identifican como tales.
+La agenda usa el enlace guardado en M8; si está vacío, `UMEFCH_BOOKING_URL` al compilar y, por último, `https://panel.umefech.com/online-booking` (`lib/clinic-content.ts`). WhatsApp solo aparece con un número oficial, en M8 o en `NEXT_PUBLIC_UMEFCH_WHATSAPP`. El sitio no recoge datos de pacientes. No publicar testimonios, artículos médicos nuevos ni detalles de servicios sin confirmación de la unidad. Las fotos ilustrativas se identifican como tales.
 
 ## M8 Sites
 
@@ -20,8 +20,20 @@ El sitio se empaqueta como sitio de repositorio de M8. `m8.site.json` declara el
 
 El sitio en M8 usa `https://umefech.com` (valor de `M8_SITE_URL`). GitHub Pages sigue publicando `umefch.sidedoktor.com`.
 
+## Portada
+
+| Parte | Archivo |
+| --- | --- |
+| Secciones y textos | `components/clinic-site.tsx`, `lib/clinic-content.ts` |
+| Artículos (pendientes de revisión médica) | `lib/clinic-posts.tsx` |
+| Movimiento, video, galería | `lib/clinic-motion.ts` |
+| Lección de ultrasonido en 3D (WebGL2, sin librerías) | `components/clinic-lesson.tsx`, `lib/ultrasound-lesson.ts`, `lib/ultrasound-shaders.ts` |
+| Modelo 3D de la lección | `public/clinic/ultrasonido.bin` |
+
+El mapa (`public/clinic/mapa.webp`) usa datos de OpenStreetMap y debe conservar su atribución.
+
 ## Imágenes del equipo y la clínica
 
-La imagen de referencia del Voluson Expert 22 es del [fabricante GE HealthCare](https://gehealthcare-ultrasound.com/en/voluson-family/voluson-expert-22/). No es una fotografía del consultorio.
+Las fotos y los videos de `public/clinic/` son de la unidad. Para agregar otros, usar únicamente archivos autorizados por la unidad y por las personas que aparecen, y sumarlos a `gallery` en `lib/clinic-content.ts`. Antes de subir ultrasonidos, quitar los metadatos y revisar que no haya datos de pacientes visibles dentro de la imagen.
 
-La galería en `components/clinic-gallery.tsx` tiene cuatro espacios. Para publicar fotos reales, agregar únicamente archivos autorizados en `public/clinic/` y configurar cada elemento con `photo: { src: '/clinic/archivo.webp', alt: '…' }`. Antes de subir ultrasonidos, quitar los metadatos y revisar que no haya datos de pacientes visibles dentro de la imagen. Los espacios sin foto se muestran como pendientes, no como imágenes del centro.
+`voluson-expert-22.webp` es una imagen del [fabricante GE HealthCare](https://gehealthcare-ultrasound.com/en/voluson-family/voluson-expert-22/), no una fotografía del consultorio.
