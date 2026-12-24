@@ -20,7 +20,7 @@ El sitio se empaqueta como sitio de repositorio de M8. `m8.site.json` declara el
 | `M8_SITE_URL` | Variable | Opcional. Dirección pública del sitio en M8; si está, el CI revisa el sitio después de activar |
 | `M8_URL` | Variable | Opcional. Por defecto `https://app.m8systems.biz` |
 
-El sitio en M8 usa `https://umefech.com` (valor de `M8_SITE_URL`). GitHub Pages sigue publicando `umefch.sidedoktor.com`.
+El dominio canónico del sitio en M8 es `https://umafes.com`. `M8_SITE_URL` es la variable de comprobación del sitio desplegado. GitHub Pages sigue publicando `umefch.sidedoktor.com`.
 
 ## Portada
 

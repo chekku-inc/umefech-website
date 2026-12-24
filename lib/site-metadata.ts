@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-const siteUrl = new URL(process.env.UMEFCH_SITE_URL || 'https://umefech.com/');
+const siteUrl = new URL(process.env.UMEFCH_SITE_URL || 'https://umafes.com/');
 const basePath = siteUrl.pathname.replace(/\/+$/, '');
 const url = new URL(`${basePath}/`, siteUrl.origin);
 const title = 'UMAFES | Medicina materno fetal en Choluteca';
